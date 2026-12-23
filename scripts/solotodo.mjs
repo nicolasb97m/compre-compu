@@ -1,6 +1,6 @@
 // Precios de notebooks en Chile desde la API pública de SoloTodo. Node 18+, sin dependencias.
 //   node scripts/solotodo.mjs precios   → actualiza dólar, historial y otrasTiendas en data/compus.js; deja avisos de bajas en avisos.json
-//   node scripts/solotodo.mjs ofertas   → lista en ofertas.json las notebooks en Chile que podrían superar a las cargadas
+//   node scripts/solotodo.mjs ofertas   → deja en data/ofertas.json las notebooks en Chile que podrían superar a las cargadas (las lee el cazador de Claude, que no tiene acceso a SoloTodo)
 import { readFileSync, writeFileSync } from "node:fs";
 
 const FILE = "data/compus.js";
@@ -25,6 +25,24 @@ export function setCampo(src, id, clave, valor, comentario = "") {
   return src.slice(0, i) + (re.test(bloque) ? bloque.replace(re, () => linea) : bloque.replace("\n", () => linea + "\n")) + src.slice(j);
 }
 
+// Historial (mínimo semanal entre tiendas, 6 meses) y precio de hoy por tienda, de menor a mayor
+async function preciosDe(pids) {
+  const desde = new Date(Date.now() - 183 * 864e5).toISOString().slice(0, 10), dia = {}, ahora = {};
+  for (const pid of pids) {
+    for (const { entity: e, pricing_history: h } of await get(`${API}/products/${pid}/pricing_history/?timestamp_after=${desde}T00:00:00Z&exclude_unavailable=1`)) {
+      for (const r of h) if (r.is_available) { const d = r.timestamp.slice(0, 10), p = +r.offer_price; dia[d] = Math.min(dia[d] ?? Infinity, p); }
+      const a = e.active_registry, host = new URL(e.external_url).host, t = TIENDAS[host] || host;
+      if (a?.is_available) ahora[t] = Math.min(ahora[t] ?? Infinity, +a.offer_price);
+    }
+  }
+  const semana = {}; // clave: lunes de cada semana
+  for (const d of Object.keys(dia).sort()) {
+    const t = new Date(d); t.setUTCDate(t.getUTCDate() - ((t.getUTCDay() + 6) % 7)); const k = t.toISOString().slice(0, 10);
+    if (!semana[k] || dia[d] < semana[k][1]) semana[k] = [d, dia[d]];
+  }
+  return { historial: Object.values(semana), otras: Object.fromEntries(Object.entries(ahora).sort((a, b) => a[1] - b[1])) };
+}
+
 async function precios() {
   let src = readFileSync(FILE, "utf8");
   const { CONFIG, COMPUS } = load(src);
@@ -35,26 +53,12 @@ async function precios() {
   src = src.replace(/clpPorUsd: [\d.]+/, `clpPorUsd: ${clp}`).replace(/fechaCambio: ".*?"/, `fechaCambio: "${hoy} (cl.dolarapi.com)"`)
     .replace(/arsPorUsd: [\d.]+/, `arsPorUsd: ${ars}`).replace(/fechaArs: ".*?"/, `fechaArs: "${hoy} (dólar MEP, dolarapi.com)"`);
 
-  const desde = new Date(Date.now() - 183 * 864e5).toISOString().slice(0, 10);
   for (const c of COMPUS.filter(c => c.solotodo?.length)) {
-    const dia = {}, ahora = {};
-    for (const pid of c.solotodo) {
-      for (const { entity: e, pricing_history: h } of await get(`${API}/products/${pid}/pricing_history/?timestamp_after=${desde}T00:00:00Z&exclude_unavailable=1`)) {
-        for (const r of h) if (r.is_available) { const d = r.timestamp.slice(0, 10), p = +r.offer_price; dia[d] = Math.min(dia[d] ?? Infinity, p); }
-        const a = e.active_registry, host = new URL(e.external_url).host;
-        if (a?.is_available) ahora[TIENDAS[host] || host] = Math.min(ahora[TIENDAS[host] || host] ?? Infinity, +a.offer_price);
-      }
-    }
-    const semana = {}; // mínimo de cada semana (lunes)
-    for (const d of Object.keys(dia).sort()) {
-      const t = new Date(d); t.setUTCDate(t.getUTCDate() - ((t.getUTCDay() + 6) % 7)); const k = t.toISOString().slice(0, 10);
-      if (!semana[k] || dia[d] < semana[k][1]) semana[k] = [d, dia[d]];
-    }
-    const otras = Object.fromEntries(Object.entries(ahora).sort((a, b) => a[1] - b[1]));
+    const { historial, otras } = await preciosDe(c.solotodo);
     const antes = Math.min(...Object.values(c.otrasTiendas || {})), despues = Math.min(...Object.values(otras));
     if (isFinite(antes) && despues <= antes * 0.97)
       avisos.push({ id: c.id, title: `Bajó: ${c.nombre}`, body: `${Object.keys(otras)[0]} ${fCLP(despues)} (antes ${fCLP(antes)}, −${Math.round((1 - despues / antes) * 100)}%)` });
-    if (Object.keys(semana).length) src = setCampo(src, c.id, "historial", Object.values(semana), "mínimo semanal entre tiendas chilenas (SoloTodo)");
+    if (historial.length) src = setCampo(src, c.id, "historial", historial, "mínimo semanal entre tiendas chilenas (SoloTodo)");
     src = setCampo(src, c.id, "otrasTiendas", otras, `precio hoy, SoloTodo ${hoy}`);
   }
   writeFileSync(FILE, src);
@@ -79,8 +83,9 @@ async function ofertas() {
     .map(({ p, s, clp }) => ({ solotodo: p.id, nombre: p.name, clp, usd: Math.round(clp / CONFIG.clpPorUsd), cpu: s.processor_unicode, cpuScore: s.processor_speed_score,
       gpu: s.dedicated_video_card_unicode || s.processor_gpu_unicode, gpuScore: s.dedicated_video_card_speed_score || s.processor_gpu_speed_score, ram: s.pretty_ram, wifi: s.wifi_card_unicode,
       url: `https://www.solotodo.cl/products/${p.id}` }));
-  writeFileSync("ofertas.json", JSON.stringify(lista, null, 1));
-  console.log(`${todas.length} notebooks revisadas · ${lista.length} candidatas en ofertas.json`);
+  for (const o of lista) { const { historial, otras } = await preciosDe([o.solotodo]); o.otrasTiendas = otras; o.historial = historial; }
+  writeFileSync("data/ofertas.json", JSON.stringify({ fecha: hoy, ofertas: lista }, null, 1));
+  console.log(`${todas.length} notebooks revisadas · ${lista.length} candidatas en data/ofertas.json`);
 }
 
 if (process.argv[1]?.endsWith("solotodo.mjs")) await ({ precios, ofertas }[process.argv[2]] || (() => { throw new Error("Uso: precios | ofertas"); }))();

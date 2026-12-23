@@ -1,4 +1,5 @@
 # Todos los días: dólar, historial y precios en otras tiendas desde SoloTodo. Si una compu baja ≥3%, avisa al celu.
+# También deja data/ofertas.json para el cazador de Claude (13:00 UTC), que en la nube no puede llegar a SoloTodo.
 name: Precios diarios
 on:
   schedule:
@@ -17,14 +18,16 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - run: node scripts/solotodo.mjs precios
+      - run: node scripts/solotodo.mjs ofertas
       - name: Guardar y publicar
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git diff --quiet data/compus.js && exit 0
+          git add data
+          git diff --cached --quiet && exit 0
           git config user.name "compre-compu bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "Precios del $(date +%F)"
+          git commit -m "Precios del $(date +%F)"
           git push
           # los push con el token del workflow no disparan Pages solos
           gh api -X POST "repos/${{ github.repository }}/pages/builds" || true

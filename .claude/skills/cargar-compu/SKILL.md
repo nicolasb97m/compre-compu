@@ -65,12 +65,25 @@ Si el usuario dice que está en el local, pide un veredicto rápido o manda una 
 
 ## Cazador de ofertas (lo corre un agente programado todos los días)
 
-1. `git pull`, después `node scripts/solotodo.mjs ofertas`. Genera `ofertas.json` con las notebooks de SoloTodo Chile hasta el tope de presupuesto, con GPU de ≥6 GB (o Mac con ≥24 GB), que no estén cargadas y ordenadas por GPU.
+1. `git pull` y leer `data/ofertas.json`. Lo genera GitHub Actions todos los días a las 8:00 de Argentina, porque las sesiones en la nube no llegan a SoloTodo (el proxy da 403). Trae las notebooks de SoloTodo Chile que:
+   - entran en el tope de presupuesto,
+   - tienen GPU de ≥6 GB (o son Mac con ≥24 GB),
+   - todavía no están cargadas.
+
+   Vienen ordenadas por GPU, con `otrasTiendas` y `historial` ya calculados. Si `fecha` no es de hoy o de ayer, avisarlo y seguir igual.
 2. Elegir **como máximo 2** que podrían superar a la recomendada actual (la de mayor "Mi perfil" que supera a la actual y entra en el tope **por costo real**). Descartar:
    - las de 8 GB de RAM soldada,
    - las que tienen WiFi Realtek o MediaTek y no compensan con otra cosa,
    - modelos "(clone)" de SoloTodo o importados sin garantía en Chile, salvo que sean muy superiores.
-3. Cargar cada una con el flujo completo (`foto: null`, `tienda` = la más barata en SoloTodo, `solotodo: [id]`). El push dispara el aviso al celu.
+3. Cargar cada una con el flujo completo:
+   - `foto: null`;
+   - `tienda` y `precioCLP`: la primera de `otrasTiendas`;
+   - `solotodo: [id]`;
+   - `historial` y `otrasTiendas` copiados de la oferta.
+
+   La investigación de specs va con WebSearch/WebFetch. Si MercadoLibre Argentina no se puede abrir desde la nube, omitir `precioAR`.
+
+   El push dispara el aviso al celu.
 4. Si ninguna justifica la carga, no hacer commit. Terminar con una línea: "Sin ofertas mejores hoy".
 
 `node scripts/solotodo.mjs precios` actualiza el dólar, el historial y otrasTiendas de todas las cargadas. Lo corre GitHub Actions todos los días (`precios-diarios.yml`) y avisa si alguna baja ≥3%. No hace falta correrlo a mano.
