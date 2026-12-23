@@ -1,6 +1,6 @@
 // Offline: primero internet (para ver siempre las últimas compus), sin conexión la copia guardada.
 // Avisos: GitHub Actions manda un push {title, body, id} cada vez que entra una compu nueva.
-const CACHE = 'compus-v2';
+const CACHE = 'compus-v3';
 const FILES = ['./', 'index.html', 'app.js', 'data/compus.js', 'manifest.json', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {

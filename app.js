@@ -391,49 +391,82 @@ function pesosUI() {
 
 // ---------- modo tienda ----------
 const CHECK = c => [
-  `La etiqueta de abajo dice ${c.sku}`,
-  `El cartel dice ${c.gpu.modelo}${c.gpu.dedicada ? ` ${c.gpu.vramGB} GB` : ""}, ${c.ram.gb} GB de RAM y ${c.disco.gb >= 1024 ? c.disco.gb / 1024 + " TB" : c.disco.gb + " GB"} de disco`,
-  "Teclado: ¿tiene ñ? ¿Te resulta cómodo para escribir un rato?",
-  "Pantalla en blanco y en negro: sin píxeles muertos, manchas ni luz que se escape por los bordes",
-  "Bisagra firme y teclado que no se hunde al apretar el centro",
-  `Viene con el cargador (${c.fisico.cargadorW} W)`,
-  "Preguntar: ¿la garantía sirve en Argentina? (pedirlo por escrito)",
-  "Preguntar: ¿cuántos días hay para cambiarla si falla?",
-  "Boleta o factura con número de serie (te la piden en ARCA)",
-  "Si hay demo: ruido de ventiladores y temperatura con algo pesado",
-  "Si te dejan: arrancar un USB con Kubuntu y probar WiFi y suspensión",
+  ["Que sea la que investigamos", [
+    `La etiqueta de abajo dice ${c.sku}`,
+    `El cartel dice ${c.gpu.modelo}${c.gpu.dedicada ? ` ${c.gpu.vramGB} GB` : ""}, ${c.ram.gb} GB de RAM y ${c.disco.gb >= 1024 ? c.disco.gb / 1024 + " TB" : c.disco.gb + " GB"} de disco`,
+    `Viene con el cargador (${c.fisico.cargadorW} W)`,
+  ]],
+  ["Probala ahí", [
+    "Teclado: ¿tiene ñ? ¿Te resulta cómodo para escribir un rato?",
+    "Pantalla en blanco y en negro: sin píxeles muertos, manchas ni luz que se escape por los bordes",
+    "Bisagra firme y teclado que no se hunde al apretar el centro",
+    "Si hay demo: ruido de ventiladores y temperatura con algo pesado",
+    "Si te dejan: arrancar un USB con Kubuntu y probar WiFi y suspensión",
+  ]],
+  ["Preguntale al vendedor", [
+    "¿La garantía sirve en Argentina? (pedilo por escrito)",
+    "¿Cuántos días hay para cambiarla si falla?",
+    "¿Hay descuento pagando en efectivo o con alguna tarjeta?",
+  ]],
+  ["Antes de pagar", [
+    "Boleta o factura con número de serie (te la piden en ARCA)",
+    "El número de serie de la caja es el mismo que el de la etiqueta",
+  ]],
 ];
-function vistoUI(c, clp) {
-  if (!clp) return "";
-  const d = clp - (c.precioCLP || clp);
-  return `Con ese precio: costo real <b>${fUSD(costoDe(clp))}</b>${d ? ` · <b class="${d < 0 ? "ok" : "bad"}">${d < 0 ? "−" : "+"}${fCLP(Math.abs(d))}</b> contra lo cargado` : ""}`;
+
+// Veredicto con el precio del cartel: no / pensala / comprala, con los motivos
+function veredicto(c, clp) {
+  const real = costoDe(clp), P = CFG.presupuesto, ok = [], ojo = [];
+  if (!supera(c)) return { tipo: "no", t: "No la compres", ok, ojo, no: [`No supera a tu compu por al menos 10% (${total(c)} contra ${total(ACTUAL)} puntos)`] };
+  if (real > P.maximo) return { tipo: "no", t: "Se pasa del tope", ok, ojo, no: [`Costo real ${fUSD(real)}: más que los US$ ${P.maximo} que tenés como máximo`] };
+  ok.push(`Supera a tu compu por ${mejora(c)}%`);
+  ok.push(real <= P.base ? `Entra en el presupuesto base (US$ ${P.base})` : `Entra estirando hasta US$ ${P.maximo}`);
+  const barata = Object.entries(c.otrasTiendas || {})[0];
+  if (barata && barata[1] < clp * 0.98) ojo.push(`${barata[0]} la tiene a ${fCLP(barata[1])} (${fCLP(clp - barata[1])} menos): pedí que te igualen el precio`);
+  const min = c.historial?.length ? Math.min(...c.historial.map(h => h[1])) : null;
+  if (min && clp > min * 1.05) ojo.push(`Estuvo a ${fCLP(min)}: hoy está ${Math.round((clp / min - 1) * 100)}% arriba del mínimo`);
+  else if (min) ok.push("El precio está en su mínimo de los últimos meses");
+  const r = ALL.find(x => x.id === recomendada());
+  if (r && r.id !== c.id) {
+    if (total(r) > total(c)) ojo.push(`La ${corto(r)} tiene más puntaje (${total(r)} contra ${total(c)}) por ${fUSD(costoReal(r))}`);
+    else if (costoReal(r) < real - 50) ojo.push(`La ${corto(r)} rinde parecido y sale ${fUSD(real - costoReal(r))} menos`);
+  }
+  return ojo.length ? { tipo: "ojo", t: "Pensala", ok, ojo, no: [] } : { tipo: "si", t: "Comprala", ok, ojo, no: [] };
+}
+function resultadoTienda(c, clp) {
+  if (!clp) return `<p class="mut">Escribí el precio del cartel para ver el veredicto.</p>`;
+  const v = veredicto(c, clp), d = clp - (c.precioCLP || clp);
+  const li = (arr, cls, s) => arr.map(x => `<li class="${cls}"><i>${s}</i>${esc(x)}</li>`).join("");
+  return `<div class="veredicto ${v.tipo}"><b>${v.t}</b><ul>${li(v.no, "no", "✕")}${li(v.ojo, "ojo", "!")}${li(v.ok, "si", "✓")}</ul></div>
+    <div class="cuenta">
+      <div><small>Costo real</small><strong>${fUSD(costoDe(clp))}</strong></div>
+      <div><small>Contra lo cargado</small><strong class="${d < 0 ? "ok" : d > 0 ? "bad" : ""}">${d ? (d < 0 ? "−" : "+") + fCLP(Math.abs(d)) : "igual"}</strong></div>
+    </div>`;
 }
 function vTienda() {
   const lst = ALL.filter(c => !c.actual).sort((a, b) => !!fav(b) - !!fav(a) || total(b) - total(a));
   if (!lst.find(c => c.id === S.tiendaId)) S.tiendaId = (lst.find(fav) || lst.find(c => c.id === recomendada()) || lst[0]).id;
-  const c = lst.find(x => x.id === S.tiendaId), m = mia(c.id), items = CHECK(c), hechos = items.filter((_, i) => m.checks[i]).length;
-  const barata = Object.entries(c.otrasTiendas || {})[0];
+  const c = lst.find(x => x.id === S.tiendaId), m = mia(c.id), grupos = CHECK(c);
+  const total_ = grupos.reduce((n, [, it]) => n + it.length, 0), hechos = Object.values(m.checks).filter(Boolean).length;
+  let i = 0;
   app.innerHTML = `
-    <h2>Modo tienda</h2><p class="sub">Para usar parado frente a la compu. Lo que marques y anotes queda guardado en este celu.</p>
-    <select id="tiendaId" class="big-sel">${lst.map(x => `<option value="${x.id}" ${x.id === c.id ? "selected" : ""}>${fav(x) ? "★ " : ""}${esc(x.nombre)}</option>`).join("")}</select>
-    <section class="card set">
-      <div class="pc-head">${thumb(c)}<div><h3>${esc(c.nombre)}</h3><div class="store">${esc(c.tienda)}</div></div>${ring(total(c))}${starBtn(c)}</div>
-      <div class="kv">
-        <span>Precio cargado</span><b>${fCLP(c.precioCLP)}</b>
-        <span>Costo real</span><b>${fUSD(costoReal(c))}</b>
-        ${barata ? `<span>Más barata hoy</span><b>${esc(barata[0])} ${fCLP(barata[1])}</b>` : ""}
-        <span>IA local</span><b>${esc(iaTxt(c))}</b>
-      </div>
-      <label class="fld">Precio del cartel (CLP)<input type="number" inputmode="numeric" data-mia="precioVisto" data-id="${c.id}" value="${m.precioVisto || ""}" placeholder="${c.precioCLP || ""}"></label>
-      <p id="vistoOut">${vistoUI(c, m.precioVisto)}</p>
+    <h2>En la tienda</h2><p class="sub">Elegí la compu que tenés enfrente, cargá el precio del cartel y revisá la lista. Todo queda guardado en este celu.</p>
+    <div class="chips">${lst.map(x => `<button class="chip ${x.id === c.id ? "on" : ""}" data-tienda="${x.id}">${fav(x) ? "★ " : ""}${esc(corto(x))}</button>`).join("")}</div>
+    <section class="card tienda-hero">
+      <div class="pc-head">${c.foto ? thumb(c) : ""}<div><h3>${esc(c.nombre)}</h3><div class="store">SKU ${esc(c.sku)}</div></div>${ring(total(c), 54)}${starBtn(c)}</div>
+      <label class="cartel"><span>Precio del cartel</span><div><em>$</em><input type="text" inputmode="numeric" autocomplete="off" data-mia="precioVisto" data-id="${c.id}" value="${m.precioVisto ? m.precioVisto.toLocaleString("es-CL") : ""}" placeholder="${c.precioCLP ? c.precioCLP.toLocaleString("es-CL") : "0"}"></div></label>
+      <div id="tiendaRes">${resultadoTienda(c, m.precioVisto || c.precioCLP)}</div>
     </section>
-    <section class="card set"><h3>Revisar en el local <span class="cnt">${hechos}/${items.length}</span></h3>
-      ${items.map((t, i) => `<label class="chk"><input type="checkbox" data-check="${i}" ${m.checks[i] ? "checked" : ""}><span>${esc(t)}</span></label>`).join("")}
+    <section class="card set">
+      <div class="prog"><h3>Revisá antes de pagar</h3><span>${hechos}/${total_}</span></div>
+      <div class="barra"><u style="width:${(hechos / total_) * 100}%"></u></div>
+      ${grupos.map(([g, items]) => `<h4 class="grupo">${g}</h4>${items.map(t => { const k = i++; return `<label class="chk"><input type="checkbox" data-check="${k}" ${m.checks[k] ? "checked" : ""}><span>${esc(t)}</span></label>`; }).join("")}`).join("")}
     </section>
     <section class="card set"><h3>Notas</h3>
-      <textarea data-mia="nota" data-id="${c.id}" rows="4" placeholder="Cómo se siente el teclado, qué dijo el vendedor, otra tienda con mejor precio…">${esc(m.nota || "")}</textarea>
-      <div class="row"><button class="btn" data-ficha="${c.id}">Ver ficha</button><a class="btn pri" href="https://claude.ai/code/new?repo=nicolasb97m/compre-compu" target="_blank" rel="noopener">${ic("camera")}Pedirle veredicto a Claude</a></div>
+      <textarea data-mia="nota" data-id="${c.id}" rows="3" placeholder="Cómo se siente el teclado, qué dijo el vendedor…">${esc(m.nota || "")}</textarea>
+      <div class="row"><button class="btn" data-ficha="${c.id}">Ver ficha</button><a class="btn pri" href="https://claude.ai/code/new?repo=nicolasb97m/compre-compu" target="_blank" rel="noopener">${ic("camera")}Foto a Claude: "estoy en la tienda"</a></div>
     </section>`;
+  app.querySelector(".chip.on")?.scrollIntoView({ inline: "center", block: "nearest" });
 }
 
 // ---------- ajustes: instalar + avisos ----------
@@ -530,9 +563,10 @@ function render() {
 document.querySelectorAll("#nav [data-ic]").forEach(b => b.insertAdjacentHTML("afterbegin", ic(b.dataset.ic)));
 $("#nav").onclick = e => { const b = e.target.closest("[data-v]"); if (b) { S.vista = b.dataset.v; render(); scrollTo(0, 0); } };
 document.addEventListener("click", e => {
-  const t = e.target.closest("[data-fav],[data-perfil],[data-ficha],[data-vs],[data-close],[data-act]"); if (!t) return;
+  const t = e.target.closest("[data-tienda],[data-fav],[data-perfil],[data-ficha],[data-vs],[data-close],[data-act]"); if (!t) return;
   const act = t.dataset.act;
-  if (t.dataset.fav) { const m = mia(t.dataset.fav); m.fav = !m.fav; render(); if ($("#modal").open) ficha(t.dataset.fav); }
+  if (t.dataset.tienda) { S.tiendaId = t.dataset.tienda; render(); }
+  else if (t.dataset.fav) { const m = mia(t.dataset.fav); m.fav = !m.fav; render(); if ($("#modal").open) ficha(t.dataset.fav); }
   else if (act === "install") instalar();
   else if (act === "push") activarPush();
   else if (act === "testpush") probarPush();
@@ -548,8 +582,13 @@ document.addEventListener("input", e => {
   const t = e.target;
   if (t.dataset.mia) {
     const c = ALL.find(x => x.id === t.dataset.id);
-    mia(c.id)[t.dataset.mia] = t.dataset.mia === "precioVisto" ? +t.value || null : t.value; save();
-    if (t.dataset.mia === "precioVisto") $("#vistoOut").innerHTML = vistoUI(c, +t.value);
+    if (t.dataset.mia === "precioVisto") {
+      const n = +t.value.replace(/\D/g, "") || null;
+      t.value = n ? n.toLocaleString("es-CL") : "";
+      mia(c.id).precioVisto = n;
+      $("#tiendaRes").innerHTML = resultadoTienda(c, n || c.precioCLP);
+    } else mia(c.id)[t.dataset.mia] = t.value;
+    save();
   }
   else if (t.id === "q") { S.q = t.value; const pos = t.selectionStart; render(); const q = $("#q"); q.focus(); q.setSelectionRange(pos, pos); }
   else if (t.dataset.peso) {
@@ -559,7 +598,7 @@ document.addEventListener("input", e => {
 });
 app.addEventListener("change", e => {
   const t = e.target;
-  if (["orden", "pres", "tiendaId"].includes(t.id)) S[t.id] = t.value;
+  if (["orden", "pres"].includes(t.id)) S[t.id] = t.value;
   else if (["superiores", "sinSoldada", "soloDif", "soloFav"].includes(t.id)) S[t.id] = t.checked;
   else if (t.dataset.check) { mia(S.tiendaId).checks[t.dataset.check] = t.checked; }
   else if (t.dataset.compra) S.compra[t.dataset.compra] = t.type === "checkbox" ? t.checked : +t.value;
