@@ -24,6 +24,15 @@ Puede correr en dos lugares:
 - WiFi bueno es prioridad (su placa actual MediaTek MT7921 anda mal).
 - Su compu actual es la entrada `id: "actual"`. **Nada igual o peor sirve.**
 
+## Modo rápido: "estoy en la tienda"
+
+Si el usuario dice que está en el local, pide un veredicto rápido o manda una foto con apuro, primero contestar en **menos de 2 minutos** y recién después hacer la carga completa:
+1. Identificar el modelo/SKU de la foto. Buscar en SoloTodo (`products/?search=`): specs, precio en otras tiendas e historial.
+2. Calcular el costo real igual que la app: `min(clp/CONFIG.compra.cambioEfectivo, clp/clpPorUsd)` + ARCA si `CONFIG.compra.arca` (`tasaArca`% sobre lo que pase de `franquicia`).
+3. Comparar contra el top 3 de `data/compus.js` (usar el puntaje "Mi perfil" de cada uno y estimar el de la nueva con la rúbrica).
+4. Responder en 4 líneas: **COMPRALA / NO / ESPERÁ**, costo real, contra cuál del top 3 gana o pierde y por qué, y si otra tienda la tiene más barata (para pedir que igualen el precio).
+5. Después seguir con el flujo completo de abajo, sin volver a preguntar.
+
 ## Flujo
 
 1. Buscar las fotos:
@@ -54,6 +63,18 @@ Puede correr en dos lugares:
 9. **Publicar**: `git add -A && git commit -m "Cargar <nombre>" && git push origin HEAD:main`. Si el push a `main` es rechazado, subir la rama y crear un PR con `gh pr create --fill` (y mergearlo con `gh pr merge --merge` si se puede); avisar si quedó pendiente de merge. GitHub Pages tarda ~1 minuto en actualizarse.
 10. Responder **corto, pensando en la pantalla del celu**: una línea por compu con nombre, precio CLP/US$, puntaje "Mi perfil", si supera a la actual, posición en el ranking y veredicto en una frase. Terminar diciendo si conviene más que la recomendada actual.
 
+## Cazador de ofertas (lo corre un agente programado todos los días)
+
+1. `git pull`, después `node scripts/solotodo.mjs ofertas`. Genera `ofertas.json` con las notebooks de SoloTodo Chile hasta el tope de presupuesto, con GPU de ≥6 GB (o Mac con ≥24 GB), que no estén cargadas y ordenadas por GPU.
+2. Elegir **como máximo 2** que podrían superar a la recomendada actual (la de mayor "Mi perfil" que supera a la actual y entra en el tope **por costo real**). Descartar:
+   - las de 8 GB de RAM soldada,
+   - las que tienen WiFi Realtek o MediaTek y no compensan con otra cosa,
+   - modelos "(clone)" de SoloTodo o importados sin garantía en Chile, salvo que sean muy superiores.
+3. Cargar cada una con el flujo completo (`foto: null`, `tienda` = la más barata en SoloTodo, `solotodo: [id]`). El push dispara el aviso al celu.
+4. Si ninguna justifica la carga, no hacer commit. Terminar con una línea: "Sin ofertas mejores hoy".
+
+`node scripts/solotodo.mjs precios` actualiza el dólar, el historial y otrasTiendas de todas las cargadas. Lo corre GitHub Actions todos los días (`precios-diarios.yml`) y avisa si alguna baja ≥3%. No hace falta correrlo a mano.
+
 ## Avisos al celu
 
 - El workflow `.github/workflows/aviso-compu-nueva.yml` manda una notificación push por cada compu nueva que llega a `main` (compara los ids con el commit anterior). No hay que hacer nada extra al cargar.
@@ -68,6 +89,7 @@ Puede correr en dos lugares:
   marca: "ASUS", modelo: "TUF Gaming A15 (2023)", sku: "FA507NV-LP023W",
   tienda: "Paris Marina Arauco", precioCLP: 1219990, precioNota: "Oferta con tarjeta Cencosud", 
   url: "https://...", foto: "fotos/procesadas/asus-tuf-a15-fa507nv-lp023w.jpg", fechaCarga: "2026-12-28",
+  solotodo: [123456],                                                // ids de producto en SoloTodo (si existe); con esto se actualiza solo el precio todos los días
   historial: [["2026-07-06", 1199990], ["2026-07-13", 1149990]],   // mínimo semanal en Chile (SoloTodo)
   otrasTiendas: { "Ripley": 1149990, "Paris": 1219990 },            // precio hoy, de menor a mayor
   precioAR: { ars: 2499999, nota: "Mismo SKU" | "Equivalente: …", url: "https://www.mercadolibre.com.ar/..." },

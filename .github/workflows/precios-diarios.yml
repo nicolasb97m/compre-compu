@@ -1,0 +1,38 @@
+# Todos los días: dólar, historial y precios en otras tiendas desde SoloTodo. Si una compu baja ≥3%, avisa al celu.
+name: Precios diarios
+on:
+  schedule:
+    - cron: "0 11 * * *" # 8:00 en Argentina
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  precios:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node scripts/solotodo.mjs precios
+      - name: Guardar y publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet data/compus.js && exit 0
+          git config user.name "compre-compu bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Precios del $(date +%F)"
+          git push
+          # los push con el token del workflow no disparan Pages solos
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+      - name: Avisar bajas de precio
+        env:
+          SUB: ${{ secrets.PUSH_SUB }}
+          VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
+        run: |
+          [ "$(jq length avisos.json)" -gt 0 ] || exit 0
+          sleep 60 # ponytail: espera fija a que Pages publique
+          bash scripts/enviar-push.sh avisos.json

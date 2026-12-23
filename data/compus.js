@@ -1,9 +1,9 @@
 // Lo mantiene la skill cargar-compu. Editable a mano.
 window.CONFIG = {
-  clpPorUsd: 1016.89,
-  fechaCambio: "2026-12-23 (dato del usuario)",
+  clpPorUsd: 1017.37,
+  fechaCambio: "2026-12-23 (cl.dolarapi.com)",
   presupuesto: { base: 900, maximo: 1200 },
-  arsPorUsd: 1668, fechaArs: "2026-12-23 (dólar MEP, dolarapi.com)",
+  arsPorUsd: 1665, fechaArs: "2026-12-23 (dólar MEP, dolarapi.com)",
   // Valores por defecto de "Cómo pagás" (se cambian en Ajustes de la app)
   compra: { cambioEfectivo: 995, percepcion: 30, franquicia: 300, tasaArca: 50, arca: true },
 };
@@ -42,8 +42,9 @@ window.COMPUS = [
 
   {
     id: "lenovo-loqe-15arp10e-rtx4050",
-    historial: [["2026-06-03", 836991], ["2026-06-08", 949990], ["2026-06-16", 949990], ["2026-06-22", 949990], ["2026-06-29", 969990], ["2026-07-06", 969990], ["2026-07-13", 989990], ["2026-07-20", 979990], ["2026-07-27", 949990], ["2026-08-03", 949990], ["2026-08-11", 929990], ["2026-08-17", 929990], ["2026-08-24", 929990], ["2026-08-31", 969990], ["2026-09-11", 959990], ["2026-09-14", 959990], ["2026-09-21", 1039990], ["2026-09-28", 999990], ["2026-10-05", 899990], ["2026-10-12", 999990], ["2026-10-23", 1029990], ["2026-10-26", 1029990], ["2026-11-07", 1009999], ["2026-11-09", 1009999], ["2026-11-16", 1049990], ["2026-11-25", 949990], ["2026-11-30", 949990], ["2026-12-07", 949990], ["2026-12-14", 969990], ["2026-12-21", 1029990]], // mínimo semanal entre tiendas chilenas (SoloTodo)
-    otrasTiendas: {"Ripley": 1029990, "Hites": 1049990, "MercadoLibre": 1049990, "Paris": 1059990, "Falabella": 1079990, "Travel Tienda": 1149990}, // precio hoy, SoloTodo 2026-12-23
+    solotodo: [388285, 388444], // ids de producto en SoloTodo (los usa la actualización diaria de precios)
+    historial: [["2026-06-23",949990],["2026-06-29",969990],["2026-07-06",969990],["2026-07-13",989990],["2026-07-20",979990],["2026-07-27",949990],["2026-08-03",949990],["2026-08-11",929990],["2026-08-17",929990],["2026-08-24",929990],["2026-08-31",969990],["2026-09-11",959990],["2026-09-14",959990],["2026-09-21",1039990],["2026-09-28",999990],["2026-10-05",899990],["2026-10-12",999990],["2026-10-23",1029990],["2026-10-26",1029990],["2026-11-07",1009999],["2026-11-09",1009999],["2026-11-16",1049990],["2026-11-25",949990],["2026-11-30",949990],["2026-12-07",949990],["2026-12-14",969990],["2026-12-21",1029990]], // mínimo semanal entre tiendas chilenas (SoloTodo)
+    otrasTiendas: {"Ripley":1029990,"Hites":1049990,"MercadoLibre":1049990,"Paris":1059990,"Falabella":1079990,"Travel Tienda":1149990}, // precio hoy, SoloTodo 2026-12-23
     precioAR: { ars: 2701328, nota: "Lenovo LOQ Ryzen 7 · 16 GB · 512 GB · RTX 4050 (catálogo)", url: "https://www.mercadolibre.com.ar/notebook-lenovo-loq-con-ryzen-7-16gb-ram-y-512gb-ssd-rtx-4050-156-full-hd/p/MLA78830231" },
     nombre: "Lenovo LOQe 15ARP10E · RTX 4050",
     marca: "Lenovo", modelo: "LOQ Essential 15 Gen 10 (15ARP10E)", sku: "15ARP10E (83S0)",
@@ -77,8 +78,9 @@ window.COMPUS = [
 
   {
     id: "lenovo-loqe-15arp10e-rtx3050",
-    historial: [["2026-06-05", 834990], ["2026-06-13", 840900], ["2026-06-18", 825900], ["2026-06-22", 829990], ["2026-07-02", 839990], ["2026-07-06", 839990], ["2026-07-16", 839990], ["2026-07-20", 839990], ["2026-07-27", 829990], ["2026-08-03", 829990], ["2026-08-10", 829990], ["2026-08-17", 849900], ["2026-08-26", 799990], ["2026-09-03", 769990], ["2026-09-07", 849900], ["2026-09-14", 849900], ["2026-09-21", 854900], ["2026-09-28", 799990], ["2026-10-05", 799990], ["2026-10-16", 845991], ["2026-10-19", 845991], ["2026-10-26", 869990], ["2026-11-02", 869990], ["2026-11-09", 869990], ["2026-11-16", 869990], ["2026-11-25", 829990], ["2026-12-02", 804990], ["2026-12-11", 819990], ["2026-12-18", 829990], ["2026-12-21", 829990]], // mínimo semanal entre tiendas chilenas (SoloTodo)
-    otrasTiendas: {"Ripley": 829990, "MercadoLibre": 859990, "Travel Tienda": 929990, "PC Factory": 939990, "Hites": 1099990}, // precio hoy, SoloTodo 2026-12-23
+    solotodo: [385834, 388963], // ids de producto en SoloTodo (los usa la actualización diaria de precios)
+    historial: [["2026-06-24",829990],["2026-07-02",839990],["2026-07-06",839990],["2026-07-16",839990],["2026-07-20",839990],["2026-07-27",829990],["2026-08-03",829990],["2026-08-10",829990],["2026-08-17",849900],["2026-08-26",799990],["2026-09-03",769990],["2026-09-07",849900],["2026-09-14",849900],["2026-09-21",854900],["2026-09-28",799990],["2026-10-05",799990],["2026-10-16",845991],["2026-10-19",845991],["2026-10-26",869990],["2026-11-02",869990],["2026-11-09",869990],["2026-11-16",869990],["2026-11-25",829990],["2026-12-02",804990],["2026-12-11",819990],["2026-12-18",829990],["2026-12-21",829990]], // mínimo semanal entre tiendas chilenas (SoloTodo)
+    otrasTiendas: {"Ripley":829990,"MercadoLibre":859990,"Travel Tienda":929990,"PC Factory":939990,"Hites":1099990}, // precio hoy, SoloTodo 2026-12-23
     precioAR: { ars: 2100000, nota: "No hay LOQe RTX 3050 en ML Argentina; equivalente: Acer Nitro V15 Ryzen 5 7535HS · RTX 3050", url: "https://www.mercadolibre.com.ar/acer-nitro-v15-ryzen-5-7535hs-ram-16gb-ssd-512gb-rtx-3050/up/MLAU5757229641" },
     nombre: "Lenovo LOQe 15ARP10E · RTX 3050 6GB",
     marca: "Lenovo", modelo: "LOQ Essential 15 Gen 10 (15ARP10E)", sku: "15ARP10E (83S0)",
@@ -111,8 +113,9 @@ window.COMPUS = [
 
   {
     id: "acer-nitro-v15-anv15-41-r1kl",
-    historial: [["2026-08-28", 1034837], ["2026-08-31", 1034837], ["2026-09-12", 999990], ["2026-09-14", 999990], ["2026-09-25", 979990], ["2026-09-28", 979990], ["2026-10-05", 979990], ["2026-10-12", 999990], ["2026-10-19", 1019990], ["2026-10-26", 1019990], ["2026-11-06", 999999], ["2026-11-09", 999999], ["2026-11-16", 1069990], ["2026-11-23", 1212229], ["2026-11-30", 999990], ["2026-12-07", 1079990], ["2026-12-14", 1149990], ["2026-12-21", 1149990]], // mínimo semanal entre tiendas chilenas (SoloTodo)
-    otrasTiendas: {"MercadoLibre": 1149990}, // precio hoy, SoloTodo 2026-12-23
+    solotodo: [404578], // ids de producto en SoloTodo (los usa la actualización diaria de precios)
+    historial: [["2026-08-28",1034837],["2026-08-31",1034837],["2026-09-12",999990],["2026-09-14",999990],["2026-09-25",979990],["2026-09-28",979990],["2026-10-05",979990],["2026-10-12",999990],["2026-10-19",1019990],["2026-10-26",1019990],["2026-11-06",999999],["2026-11-09",999999],["2026-11-16",1069990],["2026-11-23",1212229],["2026-11-30",999990],["2026-12-07",1079990],["2026-12-14",1149990],["2026-12-21",1149990]], // mínimo semanal entre tiendas chilenas (SoloTodo)
+    otrasTiendas: {"MercadoLibre":1149990}, // precio hoy, SoloTodo 2026-12-23
     precioAR: { ars: 2770860, nota: "Acer Nitro V 15 Ryzen 7 · 16 GB · RTX 4050 (catálogo)", url: "https://www.mercadolibre.com.ar/notebook-acer-nitro-v-15-gamer-con-amd-ryzen-7-16-gb-de-ram-y-rtx-4050/p/MLA70373428" },
     nombre: "Acer Nitro V15 ANV15-41 · RTX 4050",
     marca: "Acer", modelo: "Nitro V 15 (ANV15-41)", sku: "ANV15-41-R1KL",
@@ -144,8 +147,9 @@ window.COMPUS = [
 
   {
     id: "asus-tuf-a15-fa506ncg-hn407w",
-    historial: [["2026-11-26", 1099990], ["2026-12-02", 1016990], ["2026-12-07", 904990], ["2026-12-14", 904990], ["2026-12-22", 904990]], // mínimo semanal entre tiendas chilenas (SoloTodo)
-    otrasTiendas: {"MercadoLibre": 904990}, // precio hoy, SoloTodo 2026-12-23
+    solotodo: [428353], // ids de producto en SoloTodo (los usa la actualización diaria de precios)
+    historial: [["2026-11-26",1099990],["2026-12-02",1016990],["2026-12-07",904990],["2026-12-14",904990],["2026-12-22",904990]], // mínimo semanal entre tiendas chilenas (SoloTodo)
+    otrasTiendas: {"MercadoLibre":904990}, // precio hoy, SoloTodo 2026-12-23
     precioAR: { ars: 2100000, nota: "ASUS TUF A15 FA506NCG-HN204 (misma plataforma: 7445HS · RTX 3050 4 GB)", url: "https://www.mercadolibre.com.ar/notebook-asus-tuf-gaming-a15-fa506ncg-hn204-amd-ryzen-7-7445hs-16gb-ddr5-512gb-ssd-m2-pcie-nvme-graficos-nvi" },
     nombre: "ASUS TUF Gaming A15 FA506NCG · RTX 3050 4GB",
     marca: "ASUS", modelo: "TUF Gaming A15 (FA506NCG)", sku: "FA506NCG-HN407W",
@@ -177,8 +181,9 @@ window.COMPUS = [
 
   {
     id: "apple-macbook-air-13-m5-mdhe4ll",
-    historial: [["2026-06-01", 1179990], ["2026-06-08", 1189990], ["2026-06-15", 1189990], ["2026-06-22", 1189990], ["2026-06-29", 1189990], ["2026-07-06", 1189990], ["2026-07-13", 1289990], ["2026-07-25", 1234823], ["2026-07-27", 1368990], ["2026-08-04", 1369990], ["2026-08-10", 1369990], ["2026-08-17", 1369990], ["2026-08-24", 1369990], ["2026-08-31", 1380990], ["2026-09-07", 1449990], ["2026-09-20", 1437664], ["2026-09-21", 1437664], ["2026-09-28", 1249990], ["2026-10-07", 1299990], ["2026-10-12", 1401990], ["2026-10-22", 1399990], ["2026-10-28", 1299990], ["2026-11-02", 1439990], ["2026-11-09", 1439990], ["2026-11-22", 1299990], ["2026-11-27", 1449990], ["2026-11-30", 1449990], ["2026-12-09", 1199990], ["2026-12-14", 1199990], ["2026-12-21", 1199990]], // mínimo semanal entre tiendas chilenas (SoloTodo)
-    otrasTiendas: {"Lider": 1199990, "Tecnomas": 1459990, "SC Global": 1459990, "MercadoLibre": 1539990, "KDtec": 1572666, "Notebookstore": 1591958, "Apple": 1599990, "MacOnline": 1599990, "Ripley": 1599990, "CTMan": 1605290, "Centrale": 1614930, "ASCparts": 1648365, "Actech": 1722990, "Winpy": 1737056}, // precio hoy, SoloTodo 2026-12-23
+    solotodo: [383708], // ids de producto en SoloTodo (los usa la actualización diaria de precios)
+    historial: [["2026-06-23",1189990],["2026-06-29",1189990],["2026-07-06",1189990],["2026-07-13",1289990],["2026-07-25",1234823],["2026-07-27",1368990],["2026-08-04",1369990],["2026-08-10",1369990],["2026-08-17",1369990],["2026-08-24",1369990],["2026-08-31",1380990],["2026-09-07",1449990],["2026-09-20",1437664],["2026-09-21",1437664],["2026-09-28",1249990],["2026-10-07",1299990],["2026-10-12",1401990],["2026-10-22",1399990],["2026-10-28",1299990],["2026-11-02",1439990],["2026-11-09",1439990],["2026-11-22",1299990],["2026-11-27",1449990],["2026-11-30",1449990],["2026-12-09",1199990],["2026-12-14",1199990],["2026-12-21",1199990]], // mínimo semanal entre tiendas chilenas (SoloTodo)
+    otrasTiendas: {"Lider":1199990,"tecnomas.cl":1459990,"scglobal.cl":1459990,"MercadoLibre":1539990,"kdtec.cl":1572666,"notebookstore.cl":1591958,"Apple":1599990,"www.maconline.com":1599990,"Ripley":1599990,"www.ctman.cl":1605290,"centrale.cl":1614930,"www.ascparts.cl":1648365.39,"actech.cl":1722990,"www.winpy.cl":1737056}, // precio hoy, SoloTodo 2026-12-23
     precioAR: { ars: 2043600, nota: "MacBook Air 13 M5 16 GB 512 GB (catálogo)", url: "https://www.mercadolibre.com.ar/apple-macbook-air-13-m5-16gb-512gb-ssd-wi-fi-7-plata-silver/p/MLA2077152314" },
     nombre: "Apple MacBook Air 13 M5 (2026)",
     marca: "Apple", modelo: "MacBook Air 13 M5", sku: "MDHE4LL/A",
@@ -212,7 +217,8 @@ window.COMPUS = [
 
   {
     id: "hp-omen-16-c0506la",
-    historial: [["2026-06-01", 919990], ["2026-06-12", 879990], ["2026-06-15", 879990], ["2026-06-22", 879990]], // mínimo semanal entre tiendas chilenas (SoloTodo)
+    solotodo: [134194], // ids de producto en SoloTodo (los usa la actualización diaria de precios)
+    historial: [["2026-06-23",879990]], // mínimo semanal entre tiendas chilenas (SoloTodo)
     otrasTiendas: {}, // precio hoy, SoloTodo 2026-12-23
     sinStock: true,
     nombre: "HP OMEN 16-c0506la · RX 6600M",

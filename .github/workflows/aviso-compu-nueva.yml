@@ -33,16 +33,4 @@ jobs:
         env:
           SUB: ${{ secrets.PUSH_SUB }}
           VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
-        run: |
-          if [ -z "$SUB" ] || [ -z "$VAPID_PRIVATE" ]; then echo "Falta el secret PUSH_SUB (activá los avisos en la app) o VAPID_PRIVATE"; exit 0; fi
-          jq -c '.[]' /tmp/msgs.json | while read -r msg; do
-            npx -y web-push@3.6.7 send-notification \
-              --endpoint="$(jq -r .endpoint <<<"$SUB")" \
-              --key="$(jq -r .keys.p256dh <<<"$SUB")" \
-              --auth="$(jq -r .keys.auth <<<"$SUB")" \
-              --payload="$msg" \
-              --ttl=86400 \
-              --vapid-subject="https://nicolasb97m.github.io/compre-compu/" \
-              --vapid-pubkey="BP4zfIVuPDpHFkeJ3AIGobbLfLGRHw_AgrfRsiu5E9Z5S4B4sWakKjrsDTbJrJkNa6Ou50NySB96PKhRhAazb9E" \
-              --vapid-pvtkey="$VAPID_PRIVATE"
-          done
+        run: bash scripts/enviar-push.sh /tmp/msgs.json
