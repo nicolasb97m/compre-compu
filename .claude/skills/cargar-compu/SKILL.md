@@ -1,0 +1,96 @@
+---
+name: cargar-compu
+description: Carga notebooks al comparador de compre-compu a partir de fotos (vidriera, etiqueta, ficha de tienda). Usar cuando el usuario diga "cargá las compus", "procesá las fotos", "agregá esta compu", pase una foto de una notebook con precio, o pida actualizar/recalcular el comparador.
+---
+
+# Cargar compu al comparador
+
+Todo vive en la raíz de este repo (`compre-compu`, en GitHub `nicolasb97m/compre-compu`, local en `C:\repo\Chile\compre-compu`). La app se publica sola con GitHub Pages en https://nicolasb97m.github.io/compre-compu/ con cada push a `main`.
+
+Puede correr en dos lugares:
+- **Sesión en la nube** (el caso normal: el usuario desde el celu, notebook apagada).
+- **Local / Remote Control** (notebook prendida).
+
+- `fotos/inbox/` → fotos sin procesar
+- `fotos/procesadas/` → fotos ya cargadas
+- `data/compus.js` → `window.CONFIG` + `window.COMPUS` (la única fuente de datos de la app)
+- `index.html` → la app (se abre con doble clic)
+
+## Contexto del comprador (usar para todo juicio)
+
+- Vive en Luján de Cuyo, Mendoza (Argentina). Compra en Chile (Viña del Mar / Marina Arauco, probablemente Tienda Paris; también Falabella, Ripley, PC Factory, Lider).
+- Presupuesto: USD 800–900, estirable hasta USD 1200 si conviene mucho.
+- Uso: programación (Docker, varios servicios, IDEs), **IA local** (LLMs → importa VRAM / memoria unificada), algo de gaming. Quiere pasarse a **Linux (Kubuntu)**, acepta DOS/sin SO.
+- WiFi bueno es prioridad (su placa actual MediaTek MT7921 anda mal).
+- Su compu actual es la entrada `id: "actual"`. **Nada igual o peor sirve.**
+
+## Flujo
+
+1. Buscar las fotos:
+   - **Desde el celu**: el usuario manda las fotos en el chat. Si el mensaje trae una ruta de archivo (Remote Control las guarda en `~/.claude/uploads/`), usar esa ruta. Si en la nube la foto llega solo como imagen, sin archivo, cargar igual los datos con `foto: null` y avisarlo en una línea; no frenar por eso.
+   - Si no, listar `compre-compu/fotos/inbox/`.
+   - Lo normal es 2–3 fotos por compu (equipo, etiqueta de specs, cartel de precio). Agrupar por compu antes de procesar; si no queda claro qué foto va con cuál, preguntar.
+   - **Links de MercadoLibre**: WebFetch da 403. Abrirlos con Playwright y sacar la ficha del HTML: buscar `"technical_specifications"` y extraer los pares `{"id":"…","text":"…"}`. El precio real está después del `<h1>` (los primeros `$` de la página suelen ser publicidad). Revisar vendedor, "no disponible", "Envío desde USA" e "Impuestos estimados" (sumarlos al precio).
+2. Leer cada foto con Read. Extraer: marca, modelo, **part number / SKU exacto** (ej. `FA507NV-LP023W`, `82XM00ABCL`), precio CLP (normal y oferta; usar el que pagaría, anotar si requiere tarjeta de la tienda), tienda. Una foto puede tener varias compus; varias fotos pueden ser la misma compu.
+   - Si no se puede identificar el modelo exacto, preguntar o buscar por las specs visibles + tienda. Nunca inventar.
+3. Actualizar `CONFIG.clpPorUsd` buscando el dólar observado del día (Banco Central de Chile) y `CONFIG.fechaCambio`.
+4. **Investigar en internet todo**, priorizando por SKU exacto (las configuraciones cambian por SKU):
+   - Ficha oficial: PSREF (Lenovo), ficha ASUS/HP/Dell/Acer/MSI/Apple.
+   - Notebookcheck (review del modelo + página del CPU/GPU para benchmarks, TGP real, autonomía WiFi, nits, sRGB, ruido, temperaturas).
+   - Listing de la tienda chilena + **SoloTodo.cl / Knasta.cl** (historial de precio en Chile, precio en otras tiendas).
+   - Compatibilidad Linux: chip WiFi exacto, Arch Wiki, linux-hardware.org, reportes de Kubuntu/Ubuntu.
+   - Usar WebSearch `extended` si el `standard` no da el dato.
+5. Completar la entrada con el esquema de abajo. **Ningún campo vacío si existe en internet.** Lo no confirmado va igual, pero su ruta se agrega a `estimados`.
+6. Calcular `puntajes` con la rúbrica. Escribir `pros`, `contras`, `valePena`, `veredicto` pensando en ESTE comprador.
+7. Agregar/actualizar la entrada en `data/compus.js` (si ya existe el mismo SKU, actualizar precio/tienda). Si hay entradas con `ejemplo: true`, borrarlas al cargar la primera compu real.
+8. Copiar las fotos a `fotos/procesadas/<id>-1.<ext>`, `<id>-2.<ext>`… (de uploads se copian; de inbox se mueven). En `foto` va la que mejor muestra el equipo.
+9. **Publicar**: `git add -A && git commit -m "Cargar <nombre>" && git push origin HEAD:main`. Si el push a `main` es rechazado, subir la rama y crear un PR con `gh pr create --fill` (y mergearlo con `gh pr merge --merge` si se puede); avisar si quedó pendiente de merge. GitHub Pages tarda ~1 minuto en actualizarse.
+10. Responder **corto, pensando en la pantalla del celu**: una línea por compu con nombre, precio CLP/US$, puntaje "Mi perfil", si supera a la actual, posición en el ranking y veredicto en una frase. Terminar diciendo si conviene más que la recomendada actual.
+
+## Esquema de una entrada
+
+```js
+{
+  id: "asus-tuf-a15-fa507nv-lp023w",   // kebab del SKU
+  nombre: "ASUS TUF Gaming A15 FA507NV",
+  marca: "ASUS", modelo: "TUF Gaming A15 (2023)", sku: "FA507NV-LP023W",
+  tienda: "Paris Marina Arauco", precioCLP: 1219990, precioNota: "Oferta con tarjeta Cencosud", 
+  url: "https://...", foto: "fotos/procesadas/asus-tuf-a15-fa507nv-lp023w.jpg", fechaCarga: "2026-12-28",
+  cpu: { modelo, arquitectura, nucleos, hilos, ghzMax, tdpW, r23multi, r23single },
+  gpu: { modelo, dedicada: true, vramGB, tgpW, timeSpy },          // timeSpy = 3DMark Time Spy Graphics
+  ram: { gb, tipo, mhz, soldada: "no"|"parcial"|"si", slots, maxGB },
+  disco: { gb, tipo, pcie, slotsLibres },
+  pantalla: { pulgadas, resolucion, panel, hz, nits, srgb, mate: true, tactil: false },
+  bateria: { wh, horasReal },                                        // horasReal = test WiFi de Notebookcheck
+  fisico: { pesoKg, grosorMm, materiales, cargadorW },
+  conectividad: { wifiGen: 6|6.5|7, wifiChip, bt, usb4: bool, cargaUSBC: bool, hdmi, rj45: bool, lectorSD: bool, puertos: ["1x USB4 (DP, PD)", "..."] },
+  extras: { teclado, retroiluminado: bool, numpad: bool, webcam, so, garantia, garantiaInternacional: bool },
+  linux: "Texto: qué anda y qué no en Kubuntu (WiFi, GPU, suspensión, lector de huella, audio).",
+  puntajes: { cpu, gpu, ia, ram, disco, pantalla, bateria, portabilidad, conectividad, linux, construccion },
+  valePena: { nivel: "bueno"|"justo"|"caro", nota: "Comparado con SoloTodo / otras tiendas / equivalentes" },
+  pros: [], contras: [], veredicto: "2-3 líneas para este comprador",
+  fuentes: [{ t: "PSREF", url: "..." }],
+  estimados: ["pantalla.nits", "bateria.horasReal"]
+}
+```
+
+## Rúbrica de puntajes (0–100, redondear, tope 100)
+
+- **cpu**: `r23multi / 300` (30.000 pts = 100).
+- **gpu**: `timeSpy / 150` (15.000 = 100). iGPU sin dato: 5–15.
+- **ia** (lo que entra en memoria rápida): VRAM dedicada 6GB=35, 8GB=50, 12GB=70, 16GB=85, 24GB+=100. Sin GPU dedicada: 10. Mac con memoria unificada: 16GB=40, 24GB=60, 32GB=75, 48GB+=90.
+- **ram**: 8GB=20, 16GB=50, 24GB=65, 32GB=85, 64GB=100. +10 si se puede ampliar; −5 si `parcial`; −15 si `si` (toda soldada).
+- **disco**: 512GB=40, 1TB=70, 2TB=90. +10 si PCIe 4.0+, +10 si hay slot M.2 libre.
+- **pantalla**: base 30; IPS +20 / OLED o mini-LED +35; sRGB ≥95% +15; ≥300 nits +10; ≥120 Hz +10; resolución > FHD +10.
+- **bateria**: `horasReal × 8` (12,5 h = 100).
+- **portabilidad** por peso: ≤1,2 kg=100, 1,5=80, 1,8=60, 2,2=35, ≥2,6=15 (interpolar).
+- **conectividad**: WiFi 7=40, 6E=30, 6=20; −10 si chip MediaTek o Realtek (Intel/Qualcomm sin descuento); USB4/TB +15; HDMI 2.1 +10; RJ45 +10; carga USB-C +10; lector SD +5.
+- **linux**: 100 base; −10 NVIDIA (driver propietario); −15 WiFi MediaTek, −20 Realtek; −10 si hay reportes de suspensión/audio rotos. Mac Apple Silicon M1/M2 = 30, M3+ = 10.
+- **construccion** (juicio): materiales, rigidez, temperaturas, ruido, teclado, calidad general según reviews. Plástico básico ≈ 45, buena gama media ≈ 65, aluminio premium ≈ 85.
+
+## valePena
+
+- **bueno**: precio ≤ promedio SoloTodo de ese SKU, o claramente mejor relación que equivalentes en Chile.
+- **justo**: en línea con el mercado.
+- **caro**: por encima del historial o hay equivalentes notablemente mejores por lo mismo.
+- Mencionar también si en Argentina sale mucho más caro (referencia, no obligatorio) y recordar que al volver por Cristo Redentor aplica la franquicia de ARCA (verificar el monto vigente; no afirmar cifras sin buscarlas).
