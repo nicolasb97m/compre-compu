@@ -71,7 +71,12 @@ Si el usuario dice que está en el local, pide un veredicto rápido o manda una 
    - todavía no están cargadas.
 
    Vienen ordenadas por GPU, con `otrasTiendas` y `historial` ya calculados. Si `fecha` no es de hoy o de ayer, avisarlo y seguir igual.
-2. Elegir **como máximo 2** que podrían superar a la recomendada actual (la de mayor "Mi perfil" que supera a la actual y entra en el tope **por costo real**). Descartar:
+2. Elegir **como máximo 2** que valgan la pena frente a la recomendada actual (la de mayor "Mi perfil" que supera a la actual y entra en el tope **por costo real**). Valen la pena si cumplen al menos una de estas:
+   - puntaje estimado mayor y costo real dentro del tope;
+   - puntaje estimado dentro de 3 puntos y costo real al menos US$ 100 menor (mejor precio-calidad);
+   - GPU de una gama superior (por ejemplo, 4050 → 4060, o 8 GB de VRAM) y costo real dentro del tope.
+
+   Descartar:
    - las de 8 GB de RAM soldada,
    - las que tienen WiFi Realtek o MediaTek y no compensan con otra cosa,
    - modelos "(clone)" de SoloTodo o importados sin garantía en Chile, salvo que sean muy superiores.
