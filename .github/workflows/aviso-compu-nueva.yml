@@ -1,0 +1,48 @@
+# Cuando un push agrega compus nuevas a data/compus.js, manda una notificación al celu.
+name: Aviso compu nueva
+on:
+  push:
+    branches: [main]
+    paths: [data/compus.js]
+
+jobs:
+  aviso:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Detectar compus nuevas
+        id: nuevas
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          git show "$BEFORE:data/compus.js" > /tmp/antes.js 2>/dev/null || echo "window.COMPUS=[]" > /tmp/antes.js
+          node -e '
+            const load = f => { const window = {}; eval(require("fs").readFileSync(f, "utf8")); return window; };
+            const antes = new Set(load("/tmp/antes.js").COMPUS.map(c => c.id));
+            const W = load("data/compus.js");
+            const nuevas = W.COMPUS.filter(c => !antes.has(c.id) && !c.actual && !c.ejemplo);
+            const clp = n => n ? "$" + n.toLocaleString("es-CL") + " (US$ " + Math.round(n / W.CONFIG.clpPorUsd) + ")" : "sin precio";
+            const msgs = nuevas.map(c => ({ id: c.id, title: "Nueva compu: " + c.nombre, body: clp(c.precioCLP) + " · " + c.veredicto.split(". ")[0] }));
+            require("fs").writeFileSync("/tmp/msgs.json", JSON.stringify(msgs));
+            console.log(msgs.length + " nueva(s)");
+          '
+      - name: Esperar a que GitHub Pages publique
+        run: sleep 75 # ponytail: espera fija; si Pages tarda más, la app igual pide la versión nueva al abrir
+      - name: Enviar push
+        env:
+          SUB: ${{ secrets.PUSH_SUB }}
+          VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
+        run: |
+          if [ -z "$SUB" ] || [ -z "$VAPID_PRIVATE" ]; then echo "Falta el secret PUSH_SUB (activá los avisos en la app) o VAPID_PRIVATE"; exit 0; fi
+          jq -c '.[]' /tmp/msgs.json | while read -r msg; do
+            npx -y web-push@3.6.7 send-notification \
+              --endpoint="$(jq -r .endpoint <<<"$SUB")" \
+              --key="$(jq -r .keys.p256dh <<<"$SUB")" \
+              --auth="$(jq -r .keys.auth <<<"$SUB")" \
+              --payload="$msg" \
+              --ttl=86400 \
+              --vapid-subject="https://nicolasb97m.github.io/compre-compu/" \
+              --vapid-pubkey="BP4zfIVuPDpHFkeJ3AIGobbLfLGRHw_AgrfRsiu5E9Z5S4B4sWakKjrsDTbJrJkNa6Ou50NySB96PKhRhAazb9E" \
+              --vapid-pvtkey="$VAPID_PRIVATE"
+          done

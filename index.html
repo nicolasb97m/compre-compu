@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Compre Compu</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -24,13 +28,28 @@ header{background:var(--surface);border-bottom:1px solid var(--line);position:st
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em}
 .logo i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--base));display:grid;place-items:center;color:#fff;font-style:normal;font-size:16px}
 .logo span{color:var(--muted);font-weight:600}
-.tabs{display:flex;gap:4px;margin-left:24px;background:var(--soft);padding:4px;border-radius:12px}
-.tabs button{border:0;background:none;padding:7px 16px;border-radius:9px;font-weight:700;color:var(--muted);cursor:pointer}
-.tabs button.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+/* navegación inferior (como plata-chile) */
+#nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(5,1fr);align-items:center;padding:6px 8px calc(8px + env(safe-area-inset-bottom))}
+#nav>*{max-width:120px;justify-self:center;width:100%}
+#nav button,#nav a{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:700;color:#9aa0b5;padding:4px 0;cursor:pointer;text-decoration:none}
+#nav svg{width:23px;height:23px}
+#nav .on{color:var(--accent)}
+#nav .plus{width:54px;height:54px;border-radius:18px;background:linear-gradient(135deg,var(--accent),var(--base));color:#fff;display:grid;place-items:center;margin-top:-24px;box-shadow:0 8px 20px rgba(59,91,219,.35);padding:0}
+#nav .plus svg{width:26px;height:26px}
+svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn svg.i{width:18px;height:18px;vertical-align:-4px;margin-right:6px}
+.banner{display:flex;align-items:center;gap:14px;padding:14px 18px;margin-bottom:18px}
+.banner .ico{width:44px;height:44px;border-radius:13px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none}
+.banner p{margin:0;font-size:13.5px;color:var(--muted)} .banner b{display:block;color:var(--ink);font-size:15px}
+.banner .btn{margin-left:auto;flex:none}
+.set{padding:20px 22px;display:grid;gap:12px;margin-bottom:16px}
+.set h3{margin:0;font-size:16px} .set p{margin:0;color:var(--muted);font-size:14px}
+.set .row{display:flex;gap:8px;flex-wrap:wrap}
 .meta{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .pill{font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px;background:var(--soft);color:var(--muted);white-space:nowrap}
 .pill b{color:var(--ink);font-family:var(--mono)}
-main{padding:28px 0 60px}
+main{padding:28px 0 calc(110px + env(safe-area-inset-bottom))}
 h2{font-size:26px;letter-spacing:-.03em;margin:0 0 4px}
 .sub{color:var(--muted);margin:0 0 20px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
@@ -132,9 +151,8 @@ dialog::backdrop{background:rgba(21,24,41,.45);backdrop-filter:blur(3px)}
 .peso small{color:var(--muted)}
 @media (max-width:760px){
   header{position:static}
-  .top{height:auto;flex-wrap:wrap;padding:12px 0}
-  .tabs{margin-left:0;order:3;width:100%}
-  .tabs button{flex:1}
+  .top{height:auto;flex-wrap:wrap;padding:10px 0;gap:8px}
+  .meta{margin-left:0;justify-content:flex-start}
   .wrap{padding:0 16px}
   .grid{grid-template-columns:1fr}
   .base{grid-template-columns:1fr}
@@ -148,14 +166,16 @@ dialog::backdrop{background:rgba(21,24,41,.45);backdrop-filter:blur(3px)}
 <body>
 <header><div class="wrap top">
   <div class="logo"><i>⚡</i><div>compre<span>·compu</span></div></div>
-  <nav class="tabs" id="tabs">
-    <button data-v="ranking" class="on">Ranking</button>
-    <button data-v="versus">Versus</button>
-    <button data-v="pesos">Pesos</button>
-  </nav>
   <div class="meta" id="meta"></div>
 </div></header>
 <main class="wrap" id="app"></main>
+<nav id="nav">
+  <button data-v="ranking" data-ic="trophy">Ranking</button>
+  <button data-v="versus" data-ic="versus">Versus</button>
+  <a class="plus" href="https://claude.ai/code/new?repo=nicolasb97m/compre-compu" target="_blank" rel="noopener" aria-label="Cargar compu con Claude" data-ic="camera"></a>
+  <button data-v="pesos" data-ic="sliders">Pesos</button>
+  <button data-v="ajustes" data-ic="gear">Ajustes</button>
+</nav>
 <dialog id="modal"></dialog>
 <script src="data/compus.js"></script>
 <script src="app.js"></script>

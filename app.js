@@ -3,6 +3,18 @@ const ALL = window.COMPUS;
 const ACTUAL = ALL.find(c => c.actual);
 const $ = s => document.querySelector(s);
 const app = $("#app");
+const VAPID = "BP4zfIVuPDpHFkeJ3AIGobbLfLGRHw_AgrfRsiu5E9Z5S4B4sWakKjrsDTbJrJkNa6Ou50NySB96PKhRhAazb9E";
+const IC = {
+  trophy: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',
+  versus: '<path d="M4 4l7 7M4 4v4M4 4h4M20 20l-7-7M20 20v-4M20 20h-4M20 4l-6 6M4 20l6-6"/>',
+  camera: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+  sliders: '<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  download: '<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',
+  bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',
+  copy: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>',
+};
+const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
 
 const CATS = {
   cpu: "CPU", gpu: "GPU", ia: "IA local", ram: "RAM", disco: "Disco", pantalla: "Pantalla",
@@ -125,6 +137,7 @@ function vRanking() {
   const L = lista();
   app.innerHTML = `
     <h2>Ranking</h2><p class="sub">Ordenado según el perfil elegido. La base es tu compu actual: lo que no la supera por al menos 10% aparece atenuado.</p>
+    ${installEvt && !standalone() ? `<div class="card banner"><div class="ico">${ic("download")}</div><div><b>Instalá la app</b><p>Queda en tu pantalla de inicio y te avisa cuando entra una compu nueva.</p></div><button class="btn pri" data-act="install">Instalar</button></div>` : ""}
     ${perfilesUI()}
     <section class="card base">
       ${ring(total(ACTUAL), 70)}
@@ -274,6 +287,45 @@ function vPesos() {
     </div>`).join("")}</div>`;
 }
 
+// ---------- ajustes: instalar + avisos ----------
+let installEvt = null;
+const standalone = () => matchMedia("(display-mode: standalone)").matches;
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; render(); });
+addEventListener("appinstalled", () => { installEvt = null; render(); });
+async function instalar() { if (!installEvt) return; installEvt.prompt(); await installEvt.userChoice; installEvt = null; render(); }
+
+async function activarPush() {
+  try {
+    if (await Notification.requestPermission() !== "granted") throw new Error("Necesito permiso para mandarte notificaciones.");
+    const reg = await navigator.serviceWorker.ready;
+    const key = Uint8Array.from(atob(VAPID.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
+    const sub = await reg.pushManager.getSubscription() || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
+    S.pushSub = JSON.stringify(sub); render();
+  } catch (e) { $("#pushErr") && ($("#pushErr").textContent = "No se pudo activar: " + e.message); }
+}
+async function probarPush() {
+  (await navigator.serviceWorker.ready).showNotification("Nueva compu: ejemplo", { body: "Así te va a llegar el aviso.", icon: "icon-192.png", badge: "icon-192.png" });
+}
+
+function pushUI() {
+  if (!("PushManager" in window) || !("serviceWorker" in navigator)) return `<p>Este navegador no soporta notificaciones. Abrila desde Chrome en Android.</p>`;
+  if (Notification.permission === "denied") return `<p>Bloqueaste las notificaciones. Activalas en Ajustes de Android → Apps → Chrome → Notificaciones.</p>`;
+  if (!S.pushSub) return `<div class="row"><button class="btn pri" data-act="push">${ic("bell")}Activar avisos</button></div><p id="pushErr"></p>`;
+  return `<p><b>Último paso:</b> copiá el código y pasáselo a Claude diciendo <i>"activá los avisos de compre-compu con este código"</i>. Se guarda como secreto en GitHub (una sola vez).</p>
+    <div class="row"><button class="btn pri" data-act="copysub">${ic("copy")}<span>Copiar código</span></button><button class="btn" data-act="testpush">${ic("bell")}Probar aviso</button></div>`;
+}
+
+function vAjustes() {
+  app.innerHTML = `
+    <h2>Ajustes</h2><p class="sub">Instalá la app y activá los avisos de compus nuevas.</p>
+    <section class="card set"><h3>Instalar app</h3>
+      <p>${standalone() ? "Ya la tenés instalada." : installEvt ? "Queda como una app más, con su ícono y sin barra del navegador." : "En Chrome: menú ⋮ → “Agregar a pantalla principal” (o “Instalar app”)."}</p>
+      ${!standalone() && installEvt ? `<div class="row"><button class="btn pri" data-act="install">${ic("download")}Instalar</button></div>` : ""}</section>
+    <section class="card set"><h3>Avisos de compus nuevas</h3><p>Cada vez que Claude cargue una compu, te llega una notificación con el precio y el veredicto.</p>${pushUI()}</section>
+    <section class="card set"><h3>Cargar una compu</h3><p>Tocá la cámara de abajo: abre Claude Code en este repo. Mandá las fotos (equipo, specs, precio) y escribí <i>"cargá esta compu"</i>.</p></section>
+    <section class="card set"><h3>Datos</h3><p>Dólar: ${fCLP(CFG.clpPorUsd)} · ${esc(CFG.fechaCambio)}<br>Presupuesto: US$ ${CFG.presupuesto.base} (hasta ${CFG.presupuesto.maximo})</p></section>`;
+}
+
 // ---------- ficha ----------
 function ficha(id) {
   const c = ALL.find(x => x.id === id), m = $("#modal");
@@ -300,14 +352,20 @@ function ficha(id) {
 
 // ---------- eventos ----------
 function render() {
-  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.v === S.vista));
-  ({ ranking: vRanking, versus: vVersus, pesos: vPesos })[S.vista]();
+  document.querySelectorAll("#nav [data-v]").forEach(b => b.classList.toggle("on", b.dataset.v === S.vista));
+  ({ ranking: vRanking, versus: vVersus, pesos: vPesos, ajustes: vAjustes }[S.vista] || vRanking)();
   meta(); save();
 }
-$("#tabs").onclick = e => { const v = e.target.dataset.v; if (v) { S.vista = v; render(); } };
+document.querySelectorAll("#nav [data-ic]").forEach(b => b.insertAdjacentHTML("afterbegin", ic(b.dataset.ic)));
+$("#nav").onclick = e => { const b = e.target.closest("[data-v]"); if (b) { S.vista = b.dataset.v; render(); scrollTo(0, 0); } };
 document.addEventListener("click", e => {
-  const t = e.target.closest("[data-perfil],[data-ficha],[data-vs],[data-close]"); if (!t) return;
-  if (t.dataset.perfil) { S.perfil = t.dataset.perfil; render(); }
+  const t = e.target.closest("[data-perfil],[data-ficha],[data-vs],[data-close],[data-act]"); if (!t) return;
+  const act = t.dataset.act;
+  if (act === "install") instalar();
+  else if (act === "push") activarPush();
+  else if (act === "testpush") probarPush();
+  else if (act === "copysub") navigator.clipboard.writeText(S.pushSub).then(() => { t.querySelector("span").textContent = "¡Copiado!"; });
+  else if (t.dataset.perfil) { S.perfil = t.dataset.perfil; render(); }
   else if (t.dataset.ficha) ficha(t.dataset.ficha);
   else if (t.dataset.vs) { S.a = t.dataset.vs; S.b = ACTUAL.id; S.vista = "versus"; render(); scrollTo(0, 0); }
   else if (t.hasAttribute("data-close")) $("#modal").close();
@@ -330,3 +388,7 @@ app.addEventListener("change", e => {
   render();
 });
 render();
+// Desde la notificación: #ficha=<id> abre la ficha de la compu nueva
+const deep = location.hash.match(/^#ficha=(.+)/);
+if (deep && ALL.find(c => c.id === deep[1])) { S.vista = "ranking"; render(); ficha(deep[1]); history.replaceState(null, "", location.pathname); }
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");

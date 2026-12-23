@@ -47,6 +47,11 @@ Puede correr en dos lugares:
 9. **Publicar**: `git add -A && git commit -m "Cargar <nombre>" && git push origin HEAD:main`. Si el push a `main` es rechazado, subir la rama y crear un PR con `gh pr create --fill` (y mergearlo con `gh pr merge --merge` si se puede); avisar si quedó pendiente de merge. GitHub Pages tarda ~1 minuto en actualizarse.
 10. Responder **corto, pensando en la pantalla del celu**: una línea por compu con nombre, precio CLP/US$, puntaje "Mi perfil", si supera a la actual, posición en el ranking y veredicto en una frase. Terminar diciendo si conviene más que la recomendada actual.
 
+## Avisos al celu
+
+- El workflow `.github/workflows/aviso-compu-nueva.yml` manda una notificación push por cada compu nueva que llega a `main` (compara los ids con el commit anterior). No hay que hacer nada extra al cargar.
+- Si el usuario pasa un "código de activación" (JSON con `endpoint` y `keys`): `gh secret set PUSH_SUB --repo nicolasb97m/compre-compu` con ese JSON. Si `gh` no tiene permiso en esa sesión, pedirle que lo haga desde la notebook o en GitHub → Settings → Secrets → Actions → `PUSH_SUB`.
+
 ## Esquema de una entrada
 
 ```js
