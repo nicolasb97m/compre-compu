@@ -101,6 +101,7 @@ h2{font-size:26px;letter-spacing:-.03em;margin:0 0 4px}
 .kv span{color:var(--muted)}
 .actions{display:flex;gap:8px;margin-top:auto}
 .btn{border:1px solid var(--line);background:var(--surface);padding:8px 14px;border-radius:11px;font-weight:700;cursor:pointer;font-size:13.5px}
+a.btn{text-decoration:none;display:inline-flex;align-items:center}
 .btn:hover{border-color:#c9cfde}
 .btn.pri{background:var(--accent);color:#fff;border-color:var(--accent)}
 .btn.sel{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -136,6 +137,7 @@ dialog{border:0;border-radius:22px;padding:0;width:min(860px,calc(100% - 24px));
 dialog::backdrop{background:rgba(21,24,41,.45);backdrop-filter:blur(3px)}
 .m-head{display:flex;gap:16px;align-items:center;padding:22px 24px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--surface);z-index:1}
 .m-head h3{margin:0;font-size:20px}
+.m-head>div:not(.ring){flex:1;min-width:0}
 .m-body{padding:20px 24px 26px;display:grid;gap:18px}
 .m-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
 .box{background:var(--soft);border-radius:14px;padding:14px 16px}
@@ -149,6 +151,50 @@ dialog::backdrop{background:rgba(21,24,41,.45);backdrop-filter:blur(3px)}
 .peso label b{font-family:var(--mono);color:var(--accent)}
 .peso input{width:100%;accent-color:var(--accent)}
 .peso small{color:var(--muted)}
+.set .pesos{padding:0}
+.set .perfiles{margin:0}
+/* favoritas y notas */
+.star{flex:none;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:#b8bdcc;display:grid;place-items:center;cursor:pointer;padding:0}
+.star svg{width:18px;height:18px}
+.star.on{color:var(--gold);border-color:#ffe08a;background:#fff8e1}
+.star.on svg{fill:currentColor}
+.nota{font-size:13.5px;color:var(--ink);background:#fff8e1;border-radius:10px;padding:8px 12px;font-style:italic}
+textarea,.fld input{width:100%;border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:var(--surface);font:inherit;resize:vertical}
+textarea:focus,.fld input:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+.fld{display:grid;gap:6px;font-size:13px;font-weight:700;color:var(--muted)}
+.campos{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.real{font-size:13.5px;color:var(--muted);margin-top:-8px} .real b{color:var(--ink);font-family:var(--mono)}
+b.ok{color:var(--win)} b.bad{color:var(--lose)}
+.mut{color:var(--muted)}
+/* modo tienda */
+.big-sel{width:100%;border:1px solid var(--line);border-radius:13px;padding:12px 14px;background:var(--surface);font-weight:700;margin-bottom:16px}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);cursor:pointer;font-size:14.5px}
+.chk input{width:20px;height:20px;accent-color:var(--win);flex:none;margin:1px 0 0}
+.chk input:checked+span{color:var(--muted);text-decoration:line-through}
+.cnt{font-family:var(--mono);font-size:13px;color:var(--win);margin-left:6px}
+/* tablas chicas dentro de la ficha */
+table.mini{font-size:13px} table.mini td{padding:5px 0;border-bottom:1px solid var(--line);width:auto}
+table.mini td:last-child{text-align:right;font-family:var(--mono);white-space:nowrap;padding-left:10px}
+table.mini tr.tot td{font-weight:800;border-bottom:0;color:var(--ink)}
+/* gráficos */
+.chart{padding:16px 18px 10px;margin-bottom:18px}
+.chart-h{display:flex;flex-direction:column;gap:2px;margin-bottom:6px} .chart-h span{font-size:12.5px;color:var(--muted)}
+.chart svg,.box svg{display:block;overflow:visible;max-width:720px;margin:0 auto}
+svg .grid{stroke:var(--soft)}
+svg .ax{font-size:10.5px;fill:var(--muted);font-family:var(--mono)}
+svg .lbl{font-size:11px;font-weight:700;fill:var(--ink)}
+svg .lbl.base{fill:var(--base)}
+svg .ref{stroke:#c3c8d6;stroke-dasharray:4 4}
+svg .ref.base{stroke:var(--base)}
+svg .zona{fill:var(--lose-soft);opacity:.6}
+svg .dot{cursor:pointer}
+svg .dot circle:nth-of-type(2){fill:var(--accent);stroke:var(--surface);stroke-width:2}
+svg .dot.no circle:nth-of-type(2){fill:#aab0c2}
+svg .dot.rec circle:nth-of-type(2){fill:var(--gold)}
+svg .dot:hover circle:nth-of-type(2){r:8}
+svg .linea{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round}
+svg .pt circle:nth-of-type(2){fill:var(--accent)}
+.hj{margin:0 0 6px;font-size:13.5px}
 @media (max-width:760px){
   header{position:static}
   .top{height:auto;flex-wrap:wrap;padding:10px 0;gap:8px}
@@ -160,6 +206,12 @@ dialog::backdrop{background:rgba(21,24,41,.45);backdrop-filter:blur(3px)}
   .vs-x{padding:0}
   .vs-mid{grid-template-columns:1fr}
   th,td{padding:9px 10px}
+  .m-head{padding:14px 16px;gap:10px}
+  .m-head .thumb{display:none}
+  .m-head h3{font-size:16.5px}
+  .m-head .price strong{font-size:18px}
+  .m-body{padding:16px}
+  .m-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -173,7 +225,7 @@ dialog::backdrop{background:rgba(21,24,41,.45);backdrop-filter:blur(3px)}
   <button data-v="ranking" data-ic="trophy">Ranking</button>
   <button data-v="versus" data-ic="versus">Versus</button>
   <a class="plus" href="https://claude.ai/code/new?repo=nicolasb97m/compre-compu" target="_blank" rel="noopener" aria-label="Cargar compu con Claude" data-ic="camera"></a>
-  <button data-v="pesos" data-ic="sliders">Pesos</button>
+  <button data-v="tienda" data-ic="bag">Tienda</button>
   <button data-v="ajustes" data-ic="gear">Ajustes</button>
 </nav>
 <dialog id="modal"></dialog>

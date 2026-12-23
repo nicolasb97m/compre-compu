@@ -3,6 +3,9 @@ window.CONFIG = {
   clpPorUsd: 1016.89,
   fechaCambio: "2026-12-23 (dato del usuario)",
   presupuesto: { base: 900, maximo: 1200 },
+  arsPorUsd: 1668, fechaArs: "2026-12-23 (dólar MEP, dolarapi.com)",
+  // Valores por defecto de "Cómo pagás" (se cambian en Ajustes de la app)
+  compra: { cambioEfectivo: 995, percepcion: 30, franquicia: 300, tasaArca: 50, arca: true },
 };
 
 // Ajuste común a casi todas: cambiar la placa WiFi por una Intel AX210 (~USD 20, M.2 2230) arregla WiFi en Windows y Linux.
@@ -39,13 +42,16 @@ window.COMPUS = [
 
   {
     id: "lenovo-loqe-15arp10e-rtx4050",
+    historial: [["2026-06-03", 836991], ["2026-06-08", 949990], ["2026-06-16", 949990], ["2026-06-22", 949990], ["2026-06-29", 969990], ["2026-07-06", 969990], ["2026-07-13", 989990], ["2026-07-20", 979990], ["2026-07-27", 949990], ["2026-08-03", 949990], ["2026-08-11", 929990], ["2026-08-17", 929990], ["2026-08-24", 929990], ["2026-08-31", 969990], ["2026-09-11", 959990], ["2026-09-14", 959990], ["2026-09-21", 1039990], ["2026-09-28", 999990], ["2026-10-05", 899990], ["2026-10-12", 999990], ["2026-10-23", 1029990], ["2026-10-26", 1029990], ["2026-11-07", 1009999], ["2026-11-09", 1009999], ["2026-11-16", 1049990], ["2026-11-25", 949990], ["2026-11-30", 949990], ["2026-12-07", 949990], ["2026-12-14", 969990], ["2026-12-21", 1029990]], // mínimo semanal entre tiendas chilenas (SoloTodo)
+    otrasTiendas: {"Ripley": 1029990, "Hites": 1049990, "MercadoLibre": 1049990, "Paris": 1059990, "Falabella": 1079990, "Travel Tienda": 1149990}, // precio hoy, SoloTodo 2026-12-23
+    precioAR: { ars: 2701328, nota: "Lenovo LOQ Ryzen 7 · 16 GB · 512 GB · RTX 4050 (catálogo)", url: "https://www.mercadolibre.com.ar/notebook-lenovo-loq-con-ryzen-7-16gb-ram-y-512gb-ssd-rtx-4050-156-full-hd/p/MLA78830231" },
     nombre: "Lenovo LOQe 15ARP10E · RTX 4050",
     marca: "Lenovo", modelo: "LOQ Essential 15 Gen 10 (15ARP10E)", sku: "15ARP10E (83S0)",
     tienda: "MercadoLibre · Tienda oficial Lenovo", precioCLP: 1049990, precioNota: "Nuevo. Antes $1.399.990 (25% OFF). 12 cuotas sin interés. Envío Full.",
     url: "https://www.mercadolibre.cl/loqe-gen-10-ryzen-7-7735hs-16gb-512g-156-144hz-rtx-4050-6g-luna-grey/p/MLC64936236",
     foto: null, fechaCarga: "2026-12-23",
     cpu: { modelo: "AMD Ryzen 7 7735HS", arquitectura: "Zen 3+ (Rembrandt-R)", nucleos: 8, hilos: 16, ghzMax: 4.75, tdpW: 45, r23multi: 14500, r23single: 1530 },
-    gpu: { modelo: "NVIDIA GeForce RTX 4050 Laptop", dedicada: true, vramGB: 6, tgpW: 65, timeSpy: 7500 },
+    gpu: { modelo: "NVIDIA GeForce RTX 4050 Laptop", dedicada: true, vramGB: 6, tgpW: 65, timeSpy: 7500, anchoGBs: 192 },
     ram: { gb: 16, tipo: "DDR5", mhz: 4800, soldada: "no", slots: 2, maxGB: 64 },
     disco: { gb: 512, tipo: "NVMe M.2 2242", pcie: 4, slotsLibres: 1 },
     pantalla: { pulgadas: 15.6, resolucion: "1920x1080", panel: "IPS", hz: 144, nits: 300, srgb: 100, mate: true, tactil: false },
@@ -71,13 +77,16 @@ window.COMPUS = [
 
   {
     id: "lenovo-loqe-15arp10e-rtx3050",
+    historial: [["2026-06-05", 834990], ["2026-06-13", 840900], ["2026-06-18", 825900], ["2026-06-22", 829990], ["2026-07-02", 839990], ["2026-07-06", 839990], ["2026-07-16", 839990], ["2026-07-20", 839990], ["2026-07-27", 829990], ["2026-08-03", 829990], ["2026-08-10", 829990], ["2026-08-17", 849900], ["2026-08-26", 799990], ["2026-09-03", 769990], ["2026-09-07", 849900], ["2026-09-14", 849900], ["2026-09-21", 854900], ["2026-09-28", 799990], ["2026-10-05", 799990], ["2026-10-16", 845991], ["2026-10-19", 845991], ["2026-10-26", 869990], ["2026-11-02", 869990], ["2026-11-09", 869990], ["2026-11-16", 869990], ["2026-11-25", 829990], ["2026-12-02", 804990], ["2026-12-11", 819990], ["2026-12-18", 829990], ["2026-12-21", 829990]], // mínimo semanal entre tiendas chilenas (SoloTodo)
+    otrasTiendas: {"Ripley": 829990, "MercadoLibre": 859990, "Travel Tienda": 929990, "PC Factory": 939990, "Hites": 1099990}, // precio hoy, SoloTodo 2026-12-23
+    precioAR: { ars: 2100000, nota: "No hay LOQe RTX 3050 en ML Argentina; equivalente: Acer Nitro V15 Ryzen 5 7535HS · RTX 3050", url: "https://www.mercadolibre.com.ar/acer-nitro-v15-ryzen-5-7535hs-ram-16gb-ssd-512gb-rtx-3050/up/MLAU5757229641" },
     nombre: "Lenovo LOQe 15ARP10E · RTX 3050 6GB",
     marca: "Lenovo", modelo: "LOQ Essential 15 Gen 10 (15ARP10E)", sku: "15ARP10E (83S0)",
     tienda: "MercadoLibre · Tienda oficial Lenovo", precioCLP: 859990, precioNota: "Nuevo. Antes $969.990 (11% OFF). 12 cuotas sin interés.",
     url: "https://www.mercadolibre.cl/loqe-gen-10-ryzen-7-7735hs-16g-512g-156-144hz-rtx-3050-6g-luna-grey/p/MLC64921496",
     foto: null, fechaCarga: "2026-12-23",
     cpu: { modelo: "AMD Ryzen 7 7735HS", arquitectura: "Zen 3+ (Rembrandt-R)", nucleos: 8, hilos: 16, ghzMax: 4.75, tdpW: 45, r23multi: 14500, r23single: 1530 },
-    gpu: { modelo: "NVIDIA GeForce RTX 3050 6GB Laptop", dedicada: true, vramGB: 6, tgpW: 65, timeSpy: 5000 },
+    gpu: { modelo: "NVIDIA GeForce RTX 3050 6GB Laptop", dedicada: true, vramGB: 6, tgpW: 65, timeSpy: 5000, anchoGBs: 168 },
     ram: { gb: 16, tipo: "DDR5", mhz: 4800, soldada: "no", slots: 2, maxGB: 64 },
     disco: { gb: 512, tipo: "NVMe M.2 2242", pcie: 4, slotsLibres: 1 },
     pantalla: { pulgadas: 15.6, resolucion: "1920x1080", panel: "IPS", hz: 144, nits: 300, srgb: 100, mate: true, tactil: false },
@@ -102,13 +111,16 @@ window.COMPUS = [
 
   {
     id: "acer-nitro-v15-anv15-41-r1kl",
+    historial: [["2026-08-28", 1034837], ["2026-08-31", 1034837], ["2026-09-12", 999990], ["2026-09-14", 999990], ["2026-09-25", 979990], ["2026-09-28", 979990], ["2026-10-05", 979990], ["2026-10-12", 999990], ["2026-10-19", 1019990], ["2026-10-26", 1019990], ["2026-11-06", 999999], ["2026-11-09", 999999], ["2026-11-16", 1069990], ["2026-11-23", 1212229], ["2026-11-30", 999990], ["2026-12-07", 1079990], ["2026-12-14", 1149990], ["2026-12-21", 1149990]], // mínimo semanal entre tiendas chilenas (SoloTodo)
+    otrasTiendas: {"MercadoLibre": 1149990}, // precio hoy, SoloTodo 2026-12-23
+    precioAR: { ars: 2770860, nota: "Acer Nitro V 15 Ryzen 7 · 16 GB · RTX 4050 (catálogo)", url: "https://www.mercadolibre.com.ar/notebook-acer-nitro-v-15-gamer-con-amd-ryzen-7-16-gb-de-ram-y-rtx-4050/p/MLA70373428" },
     nombre: "Acer Nitro V15 ANV15-41 · RTX 4050",
     marca: "Acer", modelo: "Nitro V 15 (ANV15-41)", sku: "ANV15-41-R1KL",
     tienda: "MercadoLibre · Tienda oficial Acer", precioCLP: 1149990, precioNota: "Nuevo. Antes $1.219.990 (5% OFF). 6 cuotas sin interés.",
     url: "https://www.mercadolibre.cl/notebook-gamer-acer-nitro-v15-ryzen-7-rtx-4050-16gb-512gb-negro/p/MLC79362983",
     foto: null, fechaCarga: "2026-12-23",
     cpu: { modelo: "AMD Ryzen 7 7735HS", arquitectura: "Zen 3+ (Rembrandt-R)", nucleos: 8, hilos: 16, ghzMax: 4.75, tdpW: 45, r23multi: 14500, r23single: 1530 },
-    gpu: { modelo: "NVIDIA GeForce RTX 4050 Laptop", dedicada: true, vramGB: 6, tgpW: 75, timeSpy: 8000 },
+    gpu: { modelo: "NVIDIA GeForce RTX 4050 Laptop", dedicada: true, vramGB: 6, tgpW: 75, timeSpy: 8000, anchoGBs: 192 },
     ram: { gb: 16, tipo: "DDR5", mhz: 5600, soldada: "no", slots: 2, maxGB: 32 },
     disco: { gb: 512, tipo: "NVMe", pcie: 4, slotsLibres: 1 },
     pantalla: { pulgadas: 15.6, resolucion: "1920x1080", panel: "IPS", hz: 165, nits: 250, srgb: 60, mate: true, tactil: false },
@@ -132,13 +144,16 @@ window.COMPUS = [
 
   {
     id: "asus-tuf-a15-fa506ncg-hn407w",
+    historial: [["2026-11-26", 1099990], ["2026-12-02", 1016990], ["2026-12-07", 904990], ["2026-12-14", 904990], ["2026-12-22", 904990]], // mínimo semanal entre tiendas chilenas (SoloTodo)
+    otrasTiendas: {"MercadoLibre": 904990}, // precio hoy, SoloTodo 2026-12-23
+    precioAR: { ars: 2100000, nota: "ASUS TUF A15 FA506NCG-HN204 (misma plataforma: 7445HS · RTX 3050 4 GB)", url: "https://www.mercadolibre.com.ar/notebook-asus-tuf-gaming-a15-fa506ncg-hn204-amd-ryzen-7-7445hs-16gb-ddr5-512gb-ssd-m2-pcie-nvme-graficos-nvi" },
     nombre: "ASUS TUF Gaming A15 FA506NCG · RTX 3050 4GB",
     marca: "ASUS", modelo: "TUF Gaming A15 (FA506NCG)", sku: "FA506NCG-HN407W",
     tienda: "MercadoLibre · Tienda oficial Asus", precioCLP: 929990, precioNota: "Nuevo. 'Antes' $1.749.990 (descuento inflado). Incluye mochila.",
     url: "https://www.mercadolibre.cl/notebook-asus-tuf-gaming-a15-amd-ryzen-7-16gb-ram-512gb-ssd-rtx-3050-156/p/MLC82684089",
     foto: null, fechaCarga: "2026-12-23",
     cpu: { modelo: "AMD Ryzen 7 7445HS (ML dice 'Ryzen 7 155')", arquitectura: "Zen 4", nucleos: 6, hilos: 12, ghzMax: 4.7, tdpW: 45, r23multi: 11500, r23single: 1700 },
-    gpu: { modelo: "NVIDIA GeForce RTX 3050 4GB Laptop", dedicada: true, vramGB: 4, tgpW: 75, timeSpy: 4800 },
+    gpu: { modelo: "NVIDIA GeForce RTX 3050 4GB Laptop", dedicada: true, vramGB: 4, tgpW: 75, timeSpy: 4800, anchoGBs: 192 },
     ram: { gb: 16, tipo: "DDR5", mhz: 4800, soldada: "no", slots: 2, maxGB: 64 },
     disco: { gb: 512, tipo: "NVMe M.2", pcie: 4, slotsLibres: 0 },
     pantalla: { pulgadas: 15.6, resolucion: "1920x1080", panel: "IPS", hz: 144, nits: 250, srgb: 62, mate: true, tactil: false },
@@ -162,6 +177,9 @@ window.COMPUS = [
 
   {
     id: "apple-macbook-air-13-m5-mdhe4ll",
+    historial: [["2026-06-01", 1179990], ["2026-06-08", 1189990], ["2026-06-15", 1189990], ["2026-06-22", 1189990], ["2026-06-29", 1189990], ["2026-07-06", 1189990], ["2026-07-13", 1289990], ["2026-07-25", 1234823], ["2026-07-27", 1368990], ["2026-08-04", 1369990], ["2026-08-10", 1369990], ["2026-08-17", 1369990], ["2026-08-24", 1369990], ["2026-08-31", 1380990], ["2026-09-07", 1449990], ["2026-09-20", 1437664], ["2026-09-21", 1437664], ["2026-09-28", 1249990], ["2026-10-07", 1299990], ["2026-10-12", 1401990], ["2026-10-22", 1399990], ["2026-10-28", 1299990], ["2026-11-02", 1439990], ["2026-11-09", 1439990], ["2026-11-22", 1299990], ["2026-11-27", 1449990], ["2026-11-30", 1449990], ["2026-12-09", 1199990], ["2026-12-14", 1199990], ["2026-12-21", 1199990]], // mínimo semanal entre tiendas chilenas (SoloTodo)
+    otrasTiendas: {"Lider": 1199990, "Tecnomas": 1459990, "SC Global": 1459990, "MercadoLibre": 1539990, "KDtec": 1572666, "Notebookstore": 1591958, "Apple": 1599990, "MacOnline": 1599990, "Ripley": 1599990, "CTMan": 1605290, "Centrale": 1614930, "ASCparts": 1648365, "Actech": 1722990, "Winpy": 1737056}, // precio hoy, SoloTodo 2026-12-23
+    precioAR: { ars: 2043600, nota: "MacBook Air 13 M5 16 GB 512 GB (catálogo)", url: "https://www.mercadolibre.com.ar/apple-macbook-air-13-m5-16gb-512gb-ssd-wi-fi-7-plata-silver/p/MLA2077152314" },
     nombre: "Apple MacBook Air 13 M5 (2026)",
     marca: "Apple", modelo: "MacBook Air 13 M5", sku: "MDHE4LL/A",
     tienda: "MercadoLibre · TECNODEALS (envío desde USA)", precioCLP: 1459696,
@@ -169,7 +187,7 @@ window.COMPUS = [
     url: "https://www.mercadolibre.cl/apple-macbook-air-13-m5-16gb-512gb-ssd-wi-fi-7-plata/p/MLC2077152314",
     foto: null, fechaCarga: "2026-12-23",
     cpu: { modelo: "Apple M5 (10 núcleos: 4 super + 6 eficiencia)", arquitectura: "Apple Silicon (ARM)", nucleos: 10, hilos: 10, ghzMax: 4.6, tdpW: 20, r23multi: 15500, r23single: 2300 },
-    gpu: { modelo: "Apple M5 GPU 10 núcleos (integrada)", dedicada: false, vramGB: 0, tgpW: 0, timeSpy: 6000 },
+    gpu: { modelo: "Apple M5 GPU 10 núcleos (integrada)", dedicada: false, vramGB: 0, tgpW: 0, timeSpy: 6000, anchoGBs: 153 },
     ram: { gb: 16, tipo: "Memoria unificada LPDDR5X (153 GB/s)", mhz: 9600, soldada: "si", slots: 0, maxGB: 16 },
     disco: { gb: 512, tipo: "SSD Apple (soldado)", pcie: 4, slotsLibres: 0 },
     pantalla: { pulgadas: 13.6, resolucion: "2560x1664", panel: "IPS Liquid Retina", hz: 60, nits: 500, srgb: 100, mate: false, tactil: false },
@@ -194,6 +212,8 @@ window.COMPUS = [
 
   {
     id: "hp-omen-16-c0506la",
+    historial: [["2026-06-01", 919990], ["2026-06-12", 879990], ["2026-06-15", 879990], ["2026-06-22", 879990]], // mínimo semanal entre tiendas chilenas (SoloTodo)
+    otrasTiendas: {}, // precio hoy, SoloTodo 2026-12-23
     sinStock: true,
     nombre: "HP OMEN 16-c0506la · RX 6600M",
     marca: "HP", modelo: "OMEN 16 (16-c0000, 2021)", sku: "16-c0506la (4A146LA)",
@@ -201,7 +221,7 @@ window.COMPUS = [
     url: "https://www.mercadolibre.cl/notebook-gamer-hp-omen-16-c0506la-amd-ryzen-7-16gb-ram-amd-radeon-rx-6600m-512gb-ssd-161-windows-11-home-mouse-gamer-hp-omen/p/MLC19563010",
     foto: null, fechaCarga: "2026-12-23",
     cpu: { modelo: "AMD Ryzen 7 5800H", arquitectura: "Zen 3 (Cezanne)", nucleos: 8, hilos: 16, ghzMax: 4.4, tdpW: 45, r23multi: 12500, r23single: 1430 },
-    gpu: { modelo: "AMD Radeon RX 6600M", dedicada: true, vramGB: 8, tgpW: 100, timeSpy: 8500 },
+    gpu: { modelo: "AMD Radeon RX 6600M", dedicada: true, vramGB: 8, tgpW: 100, timeSpy: 8500, anchoGBs: 224 },
     ram: { gb: 16, tipo: "DDR4", mhz: 3200, soldada: "no", slots: 2, maxGB: 32 },
     disco: { gb: 512, tipo: "NVMe", pcie: 3, slotsLibres: 1 },
     pantalla: { pulgadas: 16.1, resolucion: "1920x1080", panel: "IPS", hz: 144, nits: 300, srgb: 100, mate: true, tactil: false },
