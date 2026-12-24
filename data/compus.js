@@ -1,9 +1,9 @@
 // Lo mantiene la skill cargar-compu. Editable a mano.
 window.CONFIG = {
-  clpPorUsd: 1017.37,
-  fechaCambio: "2026-12-23 (cl.dolarapi.com)",
+  clpPorUsd: 1014.64,
+  fechaCambio: "2026-12-24 (cl.dolarapi.com)",
   presupuesto: { base: 900, maximo: 1200 },
-  arsPorUsd: 1665, fechaArs: "2026-12-23 (dólar MEP, dolarapi.com)",
+  arsPorUsd: 1668.4, fechaArs: "2026-12-24 (dólar MEP, dolarapi.com)",
   // Valores por defecto de "Cómo pagás" (se cambian en Ajustes de la app)
   compra: { cambioEfectivo: 995, percepcion: 30, franquicia: 300, tasaArca: 50, arca: true },
 };
@@ -43,8 +43,8 @@ window.COMPUS = [
   {
     id: "lenovo-loqe-15arp10e-rtx4050",
     solotodo: [388285, 388444], // ids de producto en SoloTodo (los usa la actualización diaria de precios)
-    historial: [["2026-06-23",949990],["2026-06-29",969990],["2026-07-06",969990],["2026-07-13",989990],["2026-07-20",979990],["2026-07-27",949990],["2026-08-03",949990],["2026-08-11",929990],["2026-08-17",929990],["2026-08-24",929990],["2026-08-31",969990],["2026-09-11",959990],["2026-09-14",959990],["2026-09-21",1039990],["2026-09-28",999990],["2026-10-05",899990],["2026-10-12",999990],["2026-10-23",1029990],["2026-10-26",1029990],["2026-11-07",1009999],["2026-11-09",1009999],["2026-11-16",1049990],["2026-11-25",949990],["2026-11-30",949990],["2026-12-07",949990],["2026-12-14",969990],["2026-12-21",1029990]], // mínimo semanal entre tiendas chilenas (SoloTodo)
-    otrasTiendas: {"Ripley":1029990,"Hites":1049990,"MercadoLibre":1049990,"Paris":1059990,"Falabella":1079990,"Travel Tienda":1149990}, // precio hoy, SoloTodo 2026-12-23
+    historial: [["2026-06-24",949990],["2026-06-29",969990],["2026-07-06",969990],["2026-07-13",989990],["2026-07-20",979990],["2026-07-27",949990],["2026-08-03",949990],["2026-08-11",929990],["2026-08-17",929990],["2026-08-24",929990],["2026-08-31",969990],["2026-09-11",959990],["2026-09-14",959990],["2026-09-21",1039990],["2026-09-28",999990],["2026-10-05",899990],["2026-10-12",999990],["2026-10-23",1029990],["2026-10-26",1029990],["2026-11-07",1009999],["2026-11-09",1009999],["2026-11-16",1049990],["2026-11-25",949990],["2026-11-30",949990],["2026-12-07",949990],["2026-12-14",969990],["2026-12-21",1029990]], // mínimo semanal entre tiendas chilenas (SoloTodo)
+    otrasTiendas: {"Ripley":1029990,"Hites":1049990,"MercadoLibre":1049990,"Falabella":1079990,"Travel Tienda":1149990}, // precio hoy, SoloTodo 2026-12-24
     precioAR: { ars: 2701328, nota: "Lenovo LOQ Ryzen 7 · 16 GB · 512 GB · RTX 4050 (catálogo)", url: "https://www.mercadolibre.com.ar/notebook-lenovo-loq-con-ryzen-7-16gb-ram-y-512gb-ssd-rtx-4050-156-full-hd/p/MLA78830231" },
     nombre: "Lenovo LOQe 15ARP10E · RTX 4050",
     marca: "Lenovo", modelo: "LOQ Essential 15 Gen 10 (15ARP10E)", sku: "15ARP10E (83S0)",
@@ -80,7 +80,7 @@ window.COMPUS = [
     id: "lenovo-loqe-15arp10e-rtx3050",
     solotodo: [385834, 388963], // ids de producto en SoloTodo (los usa la actualización diaria de precios)
     historial: [["2026-06-24",829990],["2026-07-02",839990],["2026-07-06",839990],["2026-07-16",839990],["2026-07-20",839990],["2026-07-27",829990],["2026-08-03",829990],["2026-08-10",829990],["2026-08-17",849900],["2026-08-26",799990],["2026-09-03",769990],["2026-09-07",849900],["2026-09-14",849900],["2026-09-21",854900],["2026-09-28",799990],["2026-10-05",799990],["2026-10-16",845991],["2026-10-19",845991],["2026-10-26",869990],["2026-11-02",869990],["2026-11-09",869990],["2026-11-16",869990],["2026-11-25",829990],["2026-12-02",804990],["2026-12-11",819990],["2026-12-18",829990],["2026-12-21",829990]], // mínimo semanal entre tiendas chilenas (SoloTodo)
-    otrasTiendas: {"Ripley":829990,"MercadoLibre":859990,"Travel Tienda":929990,"PC Factory":939990,"Hites":1099990}, // precio hoy, SoloTodo 2026-12-23
+    otrasTiendas: {"Ripley":829990,"MercadoLibre":859990,"Travel Tienda":929990,"PC Factory":939990,"Hites":1099990}, // precio hoy, SoloTodo 2026-12-24
     precioAR: { ars: 2100000, nota: "No hay LOQe RTX 3050 en ML Argentina; equivalente: Acer Nitro V15 Ryzen 5 7535HS · RTX 3050", url: "https://www.mercadolibre.com.ar/acer-nitro-v15-ryzen-5-7535hs-ram-16gb-ssd-512gb-rtx-3050/up/MLAU5757229641" },
     nombre: "Lenovo LOQe 15ARP10E · RTX 3050 6GB",
     marca: "Lenovo", modelo: "LOQ Essential 15 Gen 10 (15ARP10E)", sku: "15ARP10E (83S0)",
