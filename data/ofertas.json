@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-26",
+ "fecha": "2026-12-27",
  "ofertas": [
   {
    "solotodo": 354889,
@@ -18,7 +18,7 @@
    },
    "historial": [
     [
-     "2026-06-26",
+     "2026-06-27",
      1039990
     ],
     [
@@ -133,7 +133,7 @@
    },
    "historial": [
     [
-     "2026-06-26",
+     "2026-06-27",
      899990
     ],
     [
@@ -259,7 +259,7 @@
    },
    "historial": [
     [
-     "2026-06-26",
+     "2026-06-27",
      899990
     ],
     [
@@ -385,7 +385,7 @@
    },
    "historial": [
     [
-     "2026-06-26",
+     "2026-06-27",
      899990
     ],
     [
@@ -509,7 +509,7 @@
    "otrasTiendas": {},
    "historial": [
     [
-     "2026-06-26",
+     "2026-06-27",
      899990
     ],
     [
@@ -624,7 +624,7 @@
    "url": "https://www.solotodo.cl/products/418012",
    "otrasTiendas": {
     "PC Factory": 969990,
-    "MercadoLibre": 1029990,
+    "MercadoLibre": 1021990,
     "cl.store.asus.com": 1049990,
     "Falabella": 1109990
    },
@@ -971,7 +971,7 @@
    },
    "historial": [
     [
-     "2026-06-26",
+     "2026-06-27",
      799990
     ],
     [
@@ -1099,17 +1099,19 @@
     "www.hp.com": 859990,
     "www.tecnoshopping.cl": 940900,
     "electronicabudini.cl": 949900,
-    "todoclick.cl": 956990,
+    "PC Factory": 949990,
     "myshop.cl": 956990,
+    "todoclick.cl": 958990,
     "notebookstore.cl": 965990,
-    "centrale.cl": 979450,
+    "centrale.cl": 983310,
     "www.winpy.cl": 998944,
+    "actech.cl": 1016990,
     "www.ctman.cl": 1020410,
     "tecnomas.cl": 1034990
    },
    "historial": [
     [
-     "2026-06-26",
+     "2026-06-27",
      775688
     ],
     [
@@ -1235,7 +1237,7 @@
    },
    "historial": [
     [
-     "2026-06-26",
+     "2026-06-27",
      769990
     ],
     [
@@ -1441,7 +1443,7 @@
    },
    "historial": [
     [
-     "2026-06-26",
+     "2026-06-27",
      729990
     ],
     [
@@ -1695,7 +1697,7 @@
    },
    "historial": [
     [
-     "2026-06-26",
+     "2026-06-27",
      719990
     ],
     [
@@ -1951,7 +1953,7 @@
    },
    "historial": [
     [
-     "2026-06-26",
+     "2026-06-27",
      799990
     ],
     [
@@ -2074,7 +2076,7 @@
    "url": "https://www.solotodo.cl/products/417877",
    "otrasTiendas": {
     "Paris": 829990,
-    "MercadoLibre": 1909990,
+    "MercadoLibre": 1901990,
     "Falabella": 1949990
    },
    "historial": [
