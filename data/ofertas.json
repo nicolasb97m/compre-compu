@@ -1,11 +1,11 @@
 {
- "fecha": "2026-12-27",
+ "fecha": "2026-12-28",
  "ofertas": [
   {
    "solotodo": 354889,
    "nombre": "ASUS TUF Gaming A16 FA607NUG-RL146W [90NR0MU3-M00910]",
    "clp": 749990,
-   "usd": 740,
+   "usd": 737,
    "cpu": "AMD Ryzen 7 7445HS",
    "cpuScore": 19372,
    "gpu": "NVIDIA GeForce RTX 4050 (6 GB)",
@@ -18,7 +18,7 @@
    },
    "historial": [
     [
-     "2026-06-27",
+     "2026-06-28",
      1039990
     ],
     [
@@ -112,6 +112,10 @@
     [
      "2026-12-21",
      749990
+    ],
+    [
+     "2026-12-28",
+     749990
     ]
    ]
   },
@@ -119,7 +123,7 @@
    "solotodo": 272585,
    "nombre": "ASUS V16 V3607VU-RP274W [90NB15Q1-M00L20]",
    "clp": 849990,
-   "usd": 838,
+   "usd": 835,
    "cpu": "Intel Core 5-210H",
    "cpuScore": 19630,
    "gpu": "NVIDIA GeForce RTX 4050 (6 GB)",
@@ -128,12 +132,11 @@
    "wifi": "Genérica [Wi-Fi 6 (802.11ax)]",
    "url": "https://www.solotodo.cl/products/272585",
    "otrasTiendas": {
-    "Lider": 849990,
-    "www.reuse.cl": 1459990
+    "Lider": 849990
    },
    "historial": [
     [
-     "2026-06-27",
+     "2026-06-28",
      899990
     ],
     [
@@ -239,6 +242,10 @@
     [
      "2026-12-21",
      849990
+    ],
+    [
+     "2026-12-28",
+     849990
     ]
    ]
   },
@@ -246,7 +253,7 @@
    "solotodo": 357335,
    "nombre": "HP Victus 15-FA2018LA [BK9L9LA]",
    "clp": 869990,
-   "usd": 858,
+   "usd": 855,
    "cpu": "Intel Core i5-13420H",
    "cpuScore": 20271,
    "gpu": "NVIDIA GeForce RTX 4050 (6 GB)",
@@ -259,7 +266,7 @@
    },
    "historial": [
     [
-     "2026-06-27",
+     "2026-06-28",
      899990
     ],
     [
@@ -365,6 +372,10 @@
     [
      "2026-12-21",
      869990
+    ],
+    [
+     "2026-12-28",
+     869990
     ]
    ]
   },
@@ -372,7 +383,7 @@
    "solotodo": 355431,
    "nombre": "HP Victus 16 15-FA2701LA [B81JGLA]",
    "clp": 919990,
-   "usd": 907,
+   "usd": 904,
    "cpu": "Intel Core i5-13420H",
    "cpuScore": 20271,
    "gpu": "NVIDIA GeForce RTX 4050 (6 GB)",
@@ -385,7 +396,7 @@
    },
    "historial": [
     [
-     "2026-06-27",
+     "2026-06-28",
      899990
     ],
     [
@@ -491,6 +502,10 @@
     [
      "2026-12-21",
      919990
+    ],
+    [
+     "2026-12-28",
+     919990
     ]
    ]
   },
@@ -498,7 +513,7 @@
    "solotodo": 357477,
    "nombre": "Acer Nitro Lite 16 NL16-71G-50GH-2 [NH.DAHAL.003.2]",
    "clp": 919990,
-   "usd": 907,
+   "usd": 904,
    "cpu": "Intel Core i5-13420H",
    "cpuScore": 20271,
    "gpu": "NVIDIA GeForce RTX 4050 (6 GB)",
@@ -509,7 +524,7 @@
    "otrasTiendas": {},
    "historial": [
     [
-     "2026-06-27",
+     "2026-06-28",
      899990
     ],
     [
@@ -614,7 +629,7 @@
    "solotodo": 418012,
    "nombre": "ASUS V16 V3607VU-TK564W [90NB15Q1-M01AP0]",
    "clp": 969990,
-   "usd": 957,
+   "usd": 953,
    "cpu": "Intel Core 5-210H",
    "cpuScore": 19630,
    "gpu": "NVIDIA GeForce RTX 4050 (6 GB)",
@@ -624,9 +639,9 @@
    "url": "https://www.solotodo.cl/products/418012",
    "otrasTiendas": {
     "PC Factory": 969990,
-    "MercadoLibre": 1021990,
     "cl.store.asus.com": 1049990,
-    "Falabella": 1109990
+    "MercadoLibre": 1109990,
+    "Falabella": 1149990
    },
    "historial": [
     [
@@ -664,6 +679,10 @@
     [
      "2026-12-21",
      899990
+    ],
+    [
+     "2026-12-28",
+     969990
     ]
    ]
   },
@@ -671,7 +690,7 @@
    "solotodo": 364174,
    "nombre": "HP Victus 15-FB3093DX [BM4X8UA]",
    "clp": 1179990,
-   "usd": 1164,
+   "usd": 1159,
    "cpu": "AMD Ryzen 7 7445HS",
    "cpuScore": 19372,
    "gpu": "NVIDIA GeForce RTX 4050 (6 GB)",
@@ -690,6 +709,10 @@
     [
      "2026-12-23",
      1179990
+    ],
+    [
+     "2026-12-28",
+     1179990
     ]
    ]
   },
@@ -697,7 +720,7 @@
    "solotodo": 404578,
    "nombre": "Acer Nitro V 15 ANV15-41-R1KL-1",
    "clp": 1187229,
-   "usd": 1171,
+   "usd": 1167,
    "cpu": "AMD Ryzen 7 7735HS",
    "cpuScore": 24398,
    "gpu": "NVIDIA GeForce RTX 4050 (6 GB)",
@@ -780,6 +803,10 @@
     [
      "2026-12-21",
      1149990
+    ],
+    [
+     "2026-12-28",
+     1212229
     ]
    ]
   },
@@ -787,7 +814,7 @@
    "solotodo": 397469,
    "nombre": "Acer Nitro V ANV15-52-57BB",
    "clp": 1099990,
-   "usd": 1085,
+   "usd": 1081,
    "cpu": "Intel Core i5-13420H",
    "cpuScore": 20271,
    "gpu": "NVIDIA GeForce RTX 5050 (8 GB)",
@@ -902,6 +929,10 @@
     [
      "2026-12-21",
      1099990
+    ],
+    [
+     "2026-12-28",
+     1099990
     ]
    ]
   },
@@ -909,7 +940,7 @@
    "solotodo": 422540,
    "nombre": "MSI Cyborg 15 C13WE-093US",
    "clp": 1199990,
-   "usd": 1184,
+   "usd": 1179,
    "cpu": "Intel Core i5-13420H",
    "cpuScore": 20271,
    "gpu": "NVIDIA GeForce RTX 5050 (8 GB)",
@@ -948,6 +979,10 @@
     [
      "2026-12-21",
      1199990
+    ],
+    [
+     "2026-12-28",
+     1199990
     ]
    ]
   },
@@ -955,7 +990,7 @@
    "solotodo": 394754,
    "nombre": "HP Victus 15-FA2009LA [BA1U1LA]",
    "clp": 699990,
-   "usd": 690,
+   "usd": 688,
    "cpu": "Intel Core i5-13420H",
    "cpuScore": 20271,
    "gpu": "NVIDIA GeForce RTX 3050 (6 GB)",
@@ -965,13 +1000,12 @@
    "url": "https://www.solotodo.cl/products/394754",
    "otrasTiendas": {
     "Lider": 699990,
-    "PC Factory": 799990,
     "Falabella": 799990,
     "Travel Tienda": 799990
    },
    "historial": [
     [
-     "2026-06-27",
+     "2026-06-28",
      799990
     ],
     [
@@ -1077,6 +1111,10 @@
     [
      "2026-12-25",
      699990
+    ],
+    [
+     "2026-12-28",
+     699990
     ]
    ]
   },
@@ -1084,7 +1122,7 @@
    "solotodo": 395174,
    "nombre": "HP Victus 15-FB3032LA [CG3N4LA]",
    "clp": 723990,
-   "usd": 714,
+   "usd": 711,
    "cpu": "AMD Ryzen 5 7535HS",
    "cpuScore": 19476,
    "gpu": "NVIDIA GeForce RTX 3050 (6 GB)",
@@ -1100,19 +1138,20 @@
     "www.tecnoshopping.cl": 940900,
     "electronicabudini.cl": 949900,
     "PC Factory": 949990,
+    "todoclick.cl": 956990,
     "myshop.cl": 956990,
-    "todoclick.cl": 958990,
+    "www.wei.cl": 957576,
     "notebookstore.cl": 965990,
-    "centrale.cl": 983310,
+    "centrale.cl": 979460,
     "www.winpy.cl": 998944,
     "actech.cl": 1016990,
-    "www.ctman.cl": 1020410,
-    "tecnomas.cl": 1034990
+    "www.ctman.cl": 1020420,
+    "tecnomas.cl": 1032990
    },
    "historial": [
     [
-     "2026-06-27",
-     775688
+     "2026-06-28",
+     780518
     ],
     [
      "2026-06-29",
@@ -1217,6 +1256,10 @@
     [
      "2026-12-23",
      773990
+    ],
+    [
+     "2026-12-28",
+     773990
     ]
    ]
   },
@@ -1224,7 +1267,7 @@
    "solotodo": 360843,
    "nombre": "Acer Nitro Lite Nitro Lite NL16-71G-56Q8-1 [NH.DADAL.002.1]",
    "clp": 749990,
-   "usd": 740,
+   "usd": 737,
    "cpu": "Intel Core i5-13420H",
    "cpuScore": 20271,
    "gpu": "NVIDIA GeForce RTX 3050 (6 GB)",
@@ -1237,7 +1280,7 @@
    },
    "historial": [
     [
-     "2026-06-27",
+     "2026-06-28",
      769990
     ],
     [
@@ -1343,6 +1386,10 @@
     [
      "2026-12-21",
      729990
+    ],
+    [
+     "2026-12-28",
+     749990
     ]
    ]
   },
@@ -1350,7 +1397,7 @@
    "solotodo": 409693,
    "nombre": "ASUS TUF F16 FX607VJR-TU309W [90NR0MZ6-M00JM0]",
    "clp": 764990,
-   "usd": 755,
+   "usd": 752,
    "cpu": "Intel Core 5 205H",
    "cpuScore": 0,
    "gpu": "NVIDIA GeForce RTX 3050 (6 GB)",
@@ -1418,6 +1465,10 @@
     [
      "2026-12-21",
      729990
+    ],
+    [
+     "2026-12-28",
+     789990
     ]
    ]
   },
@@ -1425,7 +1476,7 @@
    "solotodo": 264768,
    "nombre": "Lenovo LOQ 15ARP9 [83JC008YCL]",
    "clp": 769990,
-   "usd": 759,
+   "usd": 757,
    "cpu": "AMD Ryzen 5 7235HS",
    "cpuScore": 10607,
    "gpu": "NVIDIA GeForce RTX 3050 (6 GB)",
@@ -1438,12 +1489,12 @@
     "kdtec.cl": 814672,
     "Hites": 819990,
     "www.tecnoshopping.cl": 829900,
-    "tecnomas.cl": 858990,
-    "www.winpy.cl": 881600
+    "tecnomas.cl": 857990,
+    "www.winpy.cl": 879776
    },
    "historial": [
     [
-     "2026-06-27",
+     "2026-06-28",
      729990
     ],
     [
@@ -1549,6 +1600,10 @@
     [
      "2026-12-21",
      769990
+    ],
+    [
+     "2026-12-28",
+     769990
     ]
    ]
   },
@@ -1556,7 +1611,7 @@
    "solotodo": 279679,
    "nombre": "HP Victus 15-FA2014LA [BA1U5LA]",
    "clp": 769990,
-   "usd": 759,
+   "usd": 757,
    "cpu": "Intel Core i5-13420H",
    "cpuScore": 20271,
    "gpu": "NVIDIA GeForce RTX 3050 (6 GB)",
@@ -1571,7 +1626,7 @@
    },
    "historial": [
     [
-     "2026-06-27",
+     "2026-06-28",
      699990
     ],
     [
@@ -1677,6 +1732,10 @@
     [
      "2026-12-21",
      769990
+    ],
+    [
+     "2026-12-28",
+     769990
     ]
    ]
   },
@@ -1684,7 +1743,7 @@
    "solotodo": 394094,
    "nombre": "Acer Nitro V 15 ANV15-41-R6HJ-1",
    "clp": 779990,
-   "usd": 769,
+   "usd": 766,
    "cpu": "AMD Ryzen 5 7535HS",
    "cpuScore": 19476,
    "gpu": "NVIDIA GeForce RTX 3050 (6 GB)",
@@ -1697,7 +1756,7 @@
    },
    "historial": [
     [
-     "2026-06-27",
+     "2026-06-28",
      719990
     ],
     [
@@ -1803,6 +1862,10 @@
     [
      "2026-12-21",
      779990
+    ],
+    [
+     "2026-12-28",
+     779990
     ]
    ]
   },
@@ -1810,7 +1873,7 @@
    "solotodo": 254636,
    "nombre": "Lenovo LOQ 15IAX9 [83GS00G8CL]",
    "clp": 799990,
-   "usd": 789,
+   "usd": 786,
    "cpu": "Intel Core i5-12450HX",
    "cpuScore": 19014,
    "gpu": "NVIDIA GeForce RTX 3050 (6 GB)",
@@ -1823,11 +1886,11 @@
     "tecnomas.cl": 814990,
     "kdtec.cl": 864046,
     "www.tecnoshopping.cl": 867900,
-    "www.winpy.cl": 941792
+    "www.winpy.cl": 939968
    },
    "historial": [
     [
-     "2026-06-27",
+     "2026-06-28",
      794990
     ],
     [
@@ -1933,6 +1996,10 @@
     [
      "2026-12-21",
      799990
+    ],
+    [
+     "2026-12-28",
+     799990
     ]
    ]
   },
@@ -1940,7 +2007,7 @@
    "solotodo": 354880,
    "nombre": "HP Victus 15-FA2027LA",
    "clp": 799990,
-   "usd": 789,
+   "usd": 786,
    "cpu": "Intel Core i5-13420H",
    "cpuScore": 20271,
    "gpu": "NVIDIA GeForce RTX 3050 (6 GB)",
@@ -1953,7 +2020,7 @@
    },
    "historial": [
     [
-     "2026-06-27",
+     "2026-06-28",
      799990
     ],
     [
@@ -2059,6 +2126,10 @@
     [
      "2026-12-21",
      799990
+    ],
+    [
+     "2026-12-28",
+     799990
     ]
    ]
   },
@@ -2066,7 +2137,7 @@
    "solotodo": 417877,
    "nombre": "ASUS TUF Gaming 16 FX607VJR-TU308W [90NR0MZ6-M00JL0]",
    "clp": 829990,
-   "usd": 819,
+   "usd": 816,
    "cpu": "Intel Core 5 205H",
    "cpuScore": 0,
    "gpu": "NVIDIA GeForce RTX 3050 (6 GB)",
@@ -2076,7 +2147,7 @@
    "url": "https://www.solotodo.cl/products/417877",
    "otrasTiendas": {
     "Paris": 829990,
-    "MercadoLibre": 1901990,
+    "MercadoLibre": 1909990,
     "Falabella": 1949990
    },
    "historial": [
@@ -2114,6 +2185,10 @@
     ],
     [
      "2026-12-23",
+     829990
+    ],
+    [
+     "2026-12-28",
      829990
     ]
    ]
